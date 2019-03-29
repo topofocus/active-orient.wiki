@@ -193,4 +193,28 @@ If the "rid" is known, any Object can be retrieved and correctly allocated by
 ```
 The database-class  «V» is present in any case. Any model-class can be used, even the parent »ActiveOrient::Model«
 »get« queries the database and gets the current database-content.
+
+
+## Class Hierachie
+
+All preallocated database classes and their relationship to ruby-classes is stored in `ActiveOrient.database_classes`
+```ruby
+=> {"Contracts"=>Contracts, "E"=>E, "V"=>V, "base"=>Base, "first_list"=>FirstList,  "second_list"=>SecondList} 
+```
+Complex hierarchies can be analyzed with `pp ORD.class_hierarchy( base_class: 'V' )` 
+```ruby
+["hc_account_values",
+ ["hc_accounts", ["hc_advisors", "hc_users"]],
+ "hc_contracts",
+ "hc_portfolio_values",
+ ["tg_time_base", ["tg_jahr", "tg_monat", "tg_stunde", "tg_tag"]]]
+```
+and even further
+```ruby
+ORD.class_hierarchy( base_class: 'tg_time_base' )
+ => ["tg_jahr", "tg_monat", "tg_stunde", "tg_tag"] 
+```
+
+
+
   
