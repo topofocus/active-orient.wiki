@@ -83,7 +83,97 @@ class E
       end
 end
 ```
-The database classes are not touched. 
+
+## Namespace Support
+
+Consider a project, where different tasks are clearly separated. 
+
+A common case is, to concentrate any gathering of raw data in a separate module, maybe even in a gem.
+
+ActiveOrient enables this by switching the »ActiveOrient::Model.namespace« directive.
+
+### The Default Case
+
+Databsase-Classes are mapped to the Object-Layer
+
+```ruby
+ActiveOrient::Init.define_namespace namespace: :object  
+```
 
 
+
+### Activate Namespace
+
+to activate the namespace "HC" run
+
+```ruby
+module HC; end
+ActiveOrient::Init.define_namespace { HC }
+```
+
+
+### Prefixed Classnames to Avoid Ambiguous Identifiers
+
+OrientDB-Classnames follow a class-hierarchy but namespacing is not implemented. Thus we are mocking a 
+rudimentary Namespace-Support through prefixing.
+
+ActiveOrient::Model.namespace_prefix translates a single namespace into a database-prefix:
+
+```ruby
+ActiveOrient::Init.define_namespace namespace: :object
+ORD = ActiveOrient::OrientDB.new  preallocate: true
+ActiveOrient::Init.define_namespace { HH  }
+ActiveOrient::OrientDB.new  preallocate: true
+ActiveOrient::Init.define_namespace { HY }
+ActiveOrient::OrientDB.new  preallocate: true
+```
+**note** The preallocation-algorithm tries to load any class.  If the classes "tg_hui, ib_hui, hui" are
+present, "TgHui,IbHui,Hui" are created during the basic initialization of ActiveOrientDB (Namespace: Object). 
+If `ActiveOrient::Model.keep_models_without_file` is set to false, classes are allocated only, if a model-file is present. 
+
+
+As a result something like this appears:
+
+```
+---------------------------------------------
+Database Class  ->  ActiveOrient Class
+---------------------------------------------
+              E ->  E
+              V ->  V
+  hh_hipp_hurra ->  HH::HippHurra
+       hh_hurra ->  HH::Hurra
+     hipp_hurra ->  HippHurra
+          hurra ->  Hurra
+  hy_hipp_hurra ->  HY::HippHurra
+       hy_hurra ->  HY::Hurra
+---------------------------------------------
+
+```
+
+By changing the namespace-scope with  `ActiveOrient::Init.define_namespace`  its always possible to 
+change properties, include links and edges or to add  and remove classes in the Sub-Modules.
+
+`ORD.create_class "hurry"` creates a Ruby-Class `HH::Hurry` and a DatabaseClass `hh_hurry`.
+This can be changed through redefinition of `ActiveOrient::Model.namespace_prefix`
+
+```ruby
+## Deactivate Namespace-Prefix
+class ActiveOrient::Model
+  def self.namespace_prefix
+  ""
+  end
+end
+```
+
+
+#### Preallocation and Cashing
+All database-classes are preallocated after connecting to the database. Thus you can use Model-Classes from the start.
+
+If the "rid" is known, any Object can be retrieved and correctly allocated by
+```ruby
+  the_object =  V.get "xx:yy" # or "#xx:yy"
+  --->  {ActiveOrient::Model} Object 
+```
+The database-class  «V» is present in any case. Any model-class can be used, even the parent »ActiveOrient::Model«
+»get« queries the database and gets the current database-content.
   
