@@ -166,7 +166,7 @@ end
 ```
 
 
-#### Preallocation and Cashing
+## Preallocation and Cashing
 All database-classes are preallocated after connecting to the database. Thus you can use Model-Classes from the start.
 
 If the "rid" is known, any Object can be retrieved and correctly allocated by
