@@ -56,11 +56,11 @@ ActiveOrient::Init.define_namespace { TG }
 ActiveOrient::Model.keep_models_without_file = true
 ActiveOrient::OrientDB.new  preallocate: true  
 
-```ruby
+```
 ### Example Model File
 Due to limitations of the REST-protocoll, a query `select from hc_basiswert where name like 'A%' ` is not transmitted properly. 
 Instead, the function `left` has to be used. The following code enables the call of `HC::Basiswert.like {some string}` 
-```
+``` ruby
 (/model/hc/basiswert.rb)
 
 module HC
