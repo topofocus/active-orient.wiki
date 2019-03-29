@@ -30,7 +30,7 @@ project_root = File.expand_path('../..', __FILE__)
 ActiveOrient::Model.model_dir =  project_root + '/model'
 ActiveOrient::OrientDB.new  preallocate: true 
 ```
-Then model files are required from the `model`-directory of the application rather then the gem-root-dir.
+Any new instance of `ActiveOrient::OrientDB` (the REST-Client) initiates a fresh preallocation process. By explicitly setting,  model files are required from the `model`-directory of the application rather then the gem-root-dir.
 
 #### Namespacing
 
