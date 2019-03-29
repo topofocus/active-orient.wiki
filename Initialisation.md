@@ -1,6 +1,6 @@
 ActivdeOrient requires a running OrientDB-Server-instance
 
-```
+```ruby
 ORD = ActiveOrient::Init.connect database: <temp>,
 				user: <root>,
 				password: <root>,
@@ -24,7 +24,7 @@ The location is overwritten by
 `ActiveOrient::Model.model_dir =  project_root + '/model'`
 
 A typical setup using the ActiveOrient Gem:
-``` ruby
+```ruby
 #(after ActiveOrient::Init.connect)
 project_root = File.expand_path('../..', __FILE__)
 ActiveOrient::Model.model_dir =  project_root + '/model'
@@ -34,7 +34,7 @@ Then model files are required from the `model`-directory of the application rath
 
 #### Namespacing
 
-```
+```ruby
 ORD = ActiveOrient::Init.connect
 
 project_root = File.expand_path('../..', __FILE__)
@@ -56,7 +56,7 @@ ActiveOrient::Init.define_namespace { TG }
 ActiveOrient::Model.keep_models_without_file = true
 ActiveOrient::OrientDB.new  preallocate: true  
 
-```
+```ruby
 ### Example Model File
 Due to limitations of the REST-protocoll, a query `select from hc_basiswert where name like 'A%' ` is not transmitted properly. 
 Instead, the function `left` has to be used. The following code enables the call of `HC::Basiswert.like {some string}` 
