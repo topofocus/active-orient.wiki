@@ -24,7 +24,7 @@ The location is overwritten by
 `ActiveOrient::Model.model_dir =  project_root + '/model'`
 
 A typical setup using the ActiveOrient Gem:
-```
+``` ruby
 #(after ActiveOrient::Init.connect)
 project_root = File.expand_path('../..', __FILE__)
 ActiveOrient::Model.model_dir =  project_root + '/model'
@@ -87,5 +87,6 @@ class TG::Jahr
   def der_monat m
     m >0 && m<13 ? out_tg_month_of[m].in : nil
   end
+end
 ```
 
