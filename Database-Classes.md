@@ -195,7 +195,7 @@ The database-class  «V» is present in any case. Any model-class can be used, e
 »get« queries the database and gets the current database-content.
 
 
-## Class Hierachie
+## Class Hierarchy
 
 All preallocated database classes and their relationship to ruby-classes is stored in `ActiveOrient.database_classes`
 ```ruby
