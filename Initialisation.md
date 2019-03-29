@@ -57,4 +57,35 @@ ActiveOrient::Model.keep_models_without_file = true
 ActiveOrient::OrientDB.new  preallocate: true  
 
 ```
+### Example Model File
+Due to limitations of the REST-protocoll, a query `select from hc_basiswert where name like 'A%' ` is not transmitted properly. 
+Instead, the function `left` has to be used. The following code enables the call of `HC::Basiswert.like {some string}` 
+```
+(/model/hc/basiswert.rb)
+
+module HC
+class Basiswert
+
+class << self    #  class methods
+  def like  p, order: 'asc'
+    p.chop! if ["%","*"].include?(p[-1])
+    p[0] = p[0].upcase
+    q =  OrientSupport::OrientQuery.new where: { "name.left(#{p.length})" => p } ,
+					order: { :name => order }
+    query_database q
+  end
+end
+end  # class
+end  # module
+```
+From the TimeGraph Gem.
+
+`Jahr`-Vertexes are connected to `Monat`-Vertexes through `MONTH_OF`-Edges. Anything is performed in the `TG`-namespace. To access the connected `Monat`-Vertex, the following helper was written. Its chainable.
+``` ruby
+( /model(tg/jahr.rb )
+class TG::Jahr 
+  def der_monat m
+    m >0 && m<13 ? out_tg_month_of[m].in : nil
+  end
+```
 
