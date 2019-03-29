@@ -10,7 +10,7 @@ ORD = ActiveOrient::Init.connect database: <temp>,
 ```
 connects to the server, opens the database and gathers informations about server and database.
 
-Base-Classes for Edges and Vertexes, E and V, are allocated.
+Base-Classes for Edges and Vertexes, `E` and `V`, are allocated.
 
 ### Preallocate Database Classes
 The directive `ActiveOrient::Model.keep_models_without_file` controls the preallocation process.
