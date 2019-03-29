@@ -113,6 +113,18 @@ ActiveOrient::Init.define_namespace { HC }
 ORD.create_vertex_class :new_list
 INFO->CREATE CLASS hc_new_list EXTENDS V
  => HC::NewList 
+puts ActiveOrient::show_classes
+---------------------------------------------
+Database Class  ->  ActiveOrient ClassName
+---------------------------------------------
+              E ->  E
+              V ->  V
+           base ->  Base
+     first_list ->  FirstList
+    second_list ->  SecondList
+    hc_new_list ->  HC::NewList
+---------------------------------------------
+
 
 ```
 
