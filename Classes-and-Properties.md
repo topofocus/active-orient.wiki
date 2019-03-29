@@ -109,6 +109,11 @@ to activate the namespace "HC" run
 ```ruby
 module HC; end
 ActiveOrient::Init.define_namespace { HC }
+ => HC 
+ORD.create_vertex_class :new_list
+INFO->CREATE CLASS hc_new_list EXTENDS V
+ => HC::NewList 
+
 ```
 
 
