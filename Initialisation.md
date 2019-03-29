@@ -35,7 +35,7 @@ Any new instance of `ActiveOrient::OrientDB` (the REST-Client) initiates a fresh
 #### Namespacing
 
 ```ruby
-ORD = ActiveOrient::Init.connect
+ORD = ActiveOrient::Init.connect 
 
 project_root = File.expand_path('../..', __FILE__)
 ActiveOrient::Model.model_dir =  project_root + '/model'
@@ -57,6 +57,9 @@ ActiveOrient::Model.keep_models_without_file = true
 ActiveOrient::OrientDB.new  preallocate: true  
 
 ```
+
+Each `ActiveOrient::Model` contains a reference to the `ActiveOrient::OrientDB`-Instance. Further references are not required. Thus `V.orientdb` could substitute the assignment of `ORD`.
+
 ### Example Model Files
 Due to limitations of the REST-protocoll, a query `select from hc_basiswert where name like 'A%' ` is not transmitted properly. 
 Instead, the function `left` has to be used. The following code enables the call of `HC::Basiswert.like {some string}` 
