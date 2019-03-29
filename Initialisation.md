@@ -51,6 +51,7 @@ ActiveOrient::Init.define_namespace { HC }
 ActiveOrient::OrientDB.new  preallocate: true  
 
 # allocate any other classes and use methods defined in /model/tg 
+module TG; end
 ActiveOrient::Init.define_namespace { TG } 
 ActiveOrient::Model.keep_models_without_file = true
 ActiveOrient::OrientDB.new  preallocate: true  
