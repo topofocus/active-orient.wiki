@@ -10,8 +10,10 @@ ActiveOrient offers a Ruby way to define most common Properties and Indexes
  => {:properties=>nil, :indexes=>nil} 
  M.create_property :symbol 			# the default-case: type: :string, no index
  M.create_property :con_id,   type: :integer
- M.create_property :details,  type: :link, other_class: 'Contracts'
- M.create_property :items,    type: :linklist, :linklist: Item
+ M.create_property :details,  type: :link,
+                              other_class: 'Contracts'
+ M.create_property :items,    type: :linklist, :
+                              linklist: Item
  M.create_property :symbol
  M.create_property :con_id,   type: :integer
  M.create_property :name,     type: :string,
