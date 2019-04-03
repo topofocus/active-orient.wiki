@@ -17,6 +17,8 @@ ActiveOrient offers a Ruby way to define most common Properties and Indexes
  M.create_property :name,    index: :unique  # # or  M.create_property( 'name' ){ :unique }
  --> INFO->CREATE INDEX M.name UNIQUE
  --> INFO->Index on M based on name created.
+
+# try to define a link to a nonexisting  class
  M.create_property :details,  type: :link, other_class: 'Contracts'
  --> WARN->Classname "Contracts" ://:  not present in temp
  -->ERROR->Properties in M were NOT created
