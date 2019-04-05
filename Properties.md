@@ -27,6 +27,14 @@ ActiveOrient offers a Ruby way to define most common Properties and Indexes
  }
 
 ```
+
+#### Valid Property Types
+>	:bool,         :double,       :datetime,     :float,        :decimal,      
+
+>	:embedded_list = :list,      :embedded_map = :map,        :embedded_set = :set,          
+
+>	:int,          :integer,      :link_list,    :link_map,     :link_set,     :string     
+
 ## Indexes
 Indexes are essential to get the work done efficiently.
 
@@ -35,6 +43,15 @@ Apart from creating in the process of creating a property ActiveOrient provides 
 > Model.create_index name [, on: » property, array of properties«, type: »:unique, :notunique « ]
 ```
 Its just a wrapper to the `OrientDB CreateIndex` command with some reasonable defaults.
+
+#### Valid Index-types
+> :unique,  :notunique, :dictionary, :fulltext, 
+
+> :unique_hash_index,  :notunique_hash_index, :dictionary_hash_index, :fulltext_hash_index, 
+
+> :spatial
+
+ 
 
 One simple usecase is shown in `lib/model/e.rb' 
 ```ruby
