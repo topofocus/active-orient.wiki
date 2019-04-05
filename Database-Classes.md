@@ -1,7 +1,7 @@
 ## Plain Vanilla
 start the ActiveOrientConsole
 ```ruby
-ORD.execute( transaction: false){ "CREATE CLASS tnt" }
+ORD.execute { "CREATE CLASS tnt" }
 => INFO->CREATE CLASS tnt
 
 Tnt
