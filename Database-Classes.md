@@ -9,6 +9,8 @@ Tnt
 ```
 The database class is created. ActiveOrient is notified. But the class is not accessible.
 
+The solution: Restart ActiveOrient – or use the following approach
+
 
 ## Create API
 
