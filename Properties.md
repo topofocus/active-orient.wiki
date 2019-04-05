@@ -30,7 +30,7 @@ ActiveOrient offers a Ruby way to define most common Properties and Indexes
 ## Indexes
 Indexes are essential to get the work done efficiently.
 
-Apart from creating in the process of ActiveOrient provides a simple DSL to create them.
+Apart from creating in the process of creating a property ActiveOrient provides a simple DSL to create them separately.
 ```ruby
 > Model.create_index name [, on: » property, array of properties«, type: »:unique, :notunique « ]
 ```
