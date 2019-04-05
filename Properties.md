@@ -11,26 +11,10 @@ ActiveOrient offers a Ruby way to define most common Properties and Indexes
  M.create_property :symbol 		# the default-case: type: :string, no index
  M.create_property :con_id,   type: :integer
  M.create_property :details,  type: :link,
-                              other_class: 'Contracts'
+                              linked_class: Contracts  # notice the Class-name here 
  M.create_property :items,    type: :linklist, 
-                              linklist: Item
- M.create_property :symbol
- M.create_property :con_id,   type: :integer
- M.create_property :name,     type: :string,
-                              index: :unique  
- # or  M.create_property( 'name' , type: :string){ :unique }
- --> INFO->CREATE INDEX M.name UNIQUE
- --> INFO->Index on M based on name created.
-
-# try to define a link to a nonexisting  class
- M.create_property :details,  type: :link, other_class: 'Contracts'
- --> WARN->Classname "Contracts" ://:  not present in temp
- -->ERROR->Properties in M were NOT created
- -->ERROR->The Error was:  property named details is declared as LINK but linked Class is not declared
- ORD.create_vertex_class :Contracts
- --> INFO->CREATE CLASS Contracts EXTENDS V
- => Contracts 
- M.create_property :details,  type: :link, other_class: 'Contracts'
+                              linked_class: Item
+ M.create_property( :name ){ :unique }                # create an automatic index, too
 
  pp M.properties
  {:properties=>
@@ -48,7 +32,7 @@ Indexes are essential to get the work done efficiently.
 
 Apart from creating in the process of ActiveOrient provides a simple DSL to create them.
 ```ruby
-> Model.create_index name [, on: :automatic, type: :unique ]
+> Model.create_index name [, on: » property, array of properties«, type: »:unique, :notunique « ]
 ```
 Its just a wrapper to the `OrientDB CreateIndex` command with some reasonable defaults.
 
