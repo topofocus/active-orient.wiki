@@ -44,7 +44,9 @@ The record can inspected and accessed in the usual manner
 ```
 #### 1:n:m
 
-This approach can easily extended. One can add a field _second_list_ to `FirstList` and assign a LinkList property to  `SecondList then
+This approach can easily extended. One can add a field _second_list_ to `FirstList` and assign a LinkList property to  `SecondList 
+
+Then
 ```ruby
 > Base.where(label: 7).first.first_list.where( label: 8).first.second_list.to_human
  INFO->MATCH {class: base, as: bases, where:( label = 7)} RETURN bases
@@ -59,7 +61,7 @@ This approach can easily extended. One can add a field _second_list_ to `FirstLi
  INFO->select  from  ( select expand( second_list) from #39:9   )  where label <6 
  => ["<SecondList: label : 0>", "<SecondList: label : 1>", "<SecondList: label : 2>", "<SecondList: label : 3>", "<SecondList: label : 4>", "<SecondList: label : 5>"] 
 ```
-querie the reation
+query the reation
 
  
 
