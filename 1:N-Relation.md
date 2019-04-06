@@ -42,6 +42,12 @@ The record can inspected and accessed in the usual manner
  INFO->select  from  ( select expand( first_list) from #25:0   )  where label < 6 and label >4 
  => ["<FirstList: label : 5 >"] 
 
+> Base.where(label: 7).first.first_list.where( label: 8).first.second_list.to_human
+ INFO->MATCH {class: base, as: bases, where:( label = 7)} RETURN bases
+ INFO->select  from  ( select expand( first_list) from #32:0   )  where label = 8 
+ => ["<SecondList: label : 0>", "<SecondList: label : 1>", "<SecondList: label : 2>", "<SecondList: label : 3>", "<SecondList: label : 4>", "<SecondList: label : 5>", "<SecondList: label : 6>", "<SecondList: label : 7>", "<SecondList: label : 8>", "<SecondList: label : 9>"] 
+
+
  
 
 ```
