@@ -66,8 +66,10 @@ end
  => 100 
 
 ```
+**note:** The constructor `list_record.second_list << (0..9).map{|n| SecondList.new( label: n )` creates `SecondList`-records in the process of appending the records to `FirstList`. Its much more efficient then the two step approach in the first layer.
 
-Then
+Some queries. 
+
 ```ruby
 > Base.where(label: 7).first.first_list.where( label: 8).first.second_list.to_human
  INFO->MATCH {class: base, as: bases, where:( label = 7)} RETURN bases
