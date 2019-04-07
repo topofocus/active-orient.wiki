@@ -59,6 +59,12 @@ FirstList.create_property  :second_list , type: :link_list, linked_class: Second
 		base_record.first_list <<  list_record
 	end
 end 
+# to verify
+> SecondList.count
+ => 1000 
+> FirstList.count
+ => 100 
+
 ```
 
 Then
