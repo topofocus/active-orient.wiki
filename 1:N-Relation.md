@@ -63,7 +63,11 @@ end
  => 100 
 
 ```
-**note:** The constructor `list_record.second_list << (0..9).map{|n| SecondList.new( label: n )` creates `SecondList`-records in the process of appending the records to `FirstList`. Its much more efficient then the two step approach in the first layer.
+**note 1:** The constructor `list_record.second_list << (0..9).map{|n| SecondList.new( label: n )` creates `SecondList`-records in the process of appending the records to `FirstList`. Its much more efficient then the two step approach in the first layer.
+
+
+**note2:** By changing the property of `SecondList` to `type: :list` the link_list becomes an embedded List. No changes to the behavior, but `SecondList`-records are embedded to `FirstList.second_list`.
+
 
 Some queries. 
 
