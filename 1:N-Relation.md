@@ -44,7 +44,7 @@ The record can inspected and accessed in the usual manner
 ```
 #### 1:n:m
 
-This approach can easily extended. One can add a field _second_list_ to `FirstList` and assign a LinkList property to  `SecondList`. Here is a blueprint to create such a relation
+This approach can easily extended. One can add a field _second_list_ to `FirstList` and assign a LinkList property to  `SecondList`. This is a blueprint to create such a relation
 ```ruby
 ORD.create_vertex_class :base, :first_list, :second_list, :log
 Base.create_property  :first_list,  type: :link_list, linked_class: FirstList 
