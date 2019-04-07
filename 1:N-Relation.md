@@ -14,11 +14,9 @@ First create a proper schema
 ```
 Then fill it with data
 ``` ruby 
- (0..9).each do | b |
+ ( 0..9 ).each do | b |
     base_record= Base.create label: b, first_list: []
-    (0..9 ).each do | c |
-          base_record.first_list << FirstList.create( label: c )
-    end
+    ( 0..9 ).each {|c| base_record.first_list << FirstList.create( label: c ) }
  end
 ```
 The record can inspected and accessed in the usual manner
