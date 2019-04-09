@@ -12,13 +12,16 @@
 
  * Support for unsaved List-Elements in Lists
    `Model.property` << Model2.new( some_attribute: some_value ) 
+
   creates the Model2-Document and assigns it unidirectional to Model
  
  * ORD.`upsert` and ORD.`update` are not maintained anymore.
+
   Use `Model.upsert` and - Model.`update`
 
  * ORD.create_edge is removed
-   Use Medel.create_edge instead
+
+   Use Model.create_edge instead
 
  * _Edge-Model_.create_edge accept only simple (single) arguments. 
   Support for Arrays as arguments has been droped
