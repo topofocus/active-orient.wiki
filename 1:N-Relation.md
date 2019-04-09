@@ -39,7 +39,7 @@ The record can inspected and accessed in the usual manner
  INFO->select  from  ( select expand( first_list) from #25:0   )  where label < 6 and label >4 
  => ["<FirstList: label : 5 >"] 
 ```
-#### 1:n:m
+### 1:n:m
 
 This approach can easily extended. One can add a field _second_list_ to `FirstList` and assign a LinkList property to  `SecondList`. This is a blueprint to create such a relation
 ```ruby
@@ -123,3 +123,22 @@ and reverse
 :edges=>{:in=>["connects"], :out=>[]}}, 
 @attributes={:item=>10, :in_connects=>["#42:1"], :created_at=>Mon, 08 Apr 2019 21:32:34 +0000}>] 
 ```
+### 1:n:m
+As above, a blueprint to create a 2-Layer 1:n Relation
+``` ruby
+b = Base.create( item: 'b' )
+	(1..10).map do |n| 
+		new_node =  Node.create( item: n)   
+		(1..10).map{|i|	Connects.create from: new_node, to: ExtraNode.create( item: new_node.item**2), attributes:{ extra: true } }
+		Connects.create from: b, to: new_node, attributes: {basic: true}
+	end
+end
+```
+
+#### Basic querying
+Adjacent nodes are resolved directly
+```ruby
+> Base.first.out.in.item
+ => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] 
+# or
+> Base.first.out_connected.in.where(item: 6).out_connected.in.item
