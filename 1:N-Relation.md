@@ -1,8 +1,8 @@
 OrientDB provides multiple solutions to achieve a RDBMS-like 1:n relation
-1. Create two classes and link the directly
-2. Create a vertex-class and embed another class through an `:embeddedlist` property
-3. Create two vertex-classes and connect them via an edge-class
-## 1:N Direct Linking
+1. Create two classes and link them directly (unidirectional Link)
+2. Create a vertex-class and embed another class through a `:embedded_list` property
+3. Create two vertex-classes and connect them via an edge-class (bidirectional Link)
+## 1:N Unidirectiona Linking
 Instead of joining database classes (the classic RDMS approach) orientdb provides a schema based  direct linking feature. 
 
 First create a proper schema
@@ -88,6 +88,38 @@ Some queries.
 
 
 
-## 1:n through a graph
+## 1:N Bidirectional Links
 
+We need two `Vertex`-Classes to store the data and an `Edge`-Class representing the link. 
+``ruby
+ ORD.create_vertex_class :base, :node
+ ORD.create_edge_class :connects
+ Connects.uniq_index
+```
+`Edge-Class.unique_index` puts constrains to the `Edge`class and eliminates duplicate links. 
+
+The 1:n relation is build by
 ```ruby
+ b =  Base.create( item: 'b' ); 
+ (1..10).map{|n| Connects.create from: b, to: Node.create( item: n) }
+```
+
+To query the base-record of a given `Node`-record
+```ruby
+> Node.where(item: 5).first.in_connects.out
+ INFO->MATCH {class: node, as: nodes, where:( item = 5)} RETURN nodes
+ => [#<Base:0x0000000001fbec70 @metadata={:type=>"d", :class=>"base", :version=>11, :fieldTypes=>"out_connects=g", :cluster=>25, :record=>0, 
+:edges=>{:in=>[], :out=>["connects"]}}, 
+ @attributes={:item=>"b", :out_connects=>["#41:0", "#42:0", "#43:0", "#44:0", "#45:0", "#46:0", "#47:0", "#48:0", "#41:1", "#42:1"]>] 
+```
+and reverse
+```ruby
+> Base.where(item: 'b').first.out_connects.in
+=> [#<Node:0x000000000225e890 @metadata={:type=>"d", :class=>"node", :version=>2, :fieldTypes=>"in_connects=g", :cluster=>33, :record=>0, 
+:edges=>{:in=>["connects"], :out=>[]}}, 
+@attributes={:item=>1, :in_connects=>["#41:0"], :created_at=>Mon, 08 Apr 2019 21:32:34 +0000}>, 
+(...)
+#<Node:0x0000000002872628 @metadata={:type=>"d", :class=>"node", :version=>2, :fieldTypes=>"in_connects=g", :cluster=>34, :record=>1, 
+:edges=>{:in=>["connects"], :out=>[]}}, 
+@attributes={:item=>10, :in_connects=>["#42:1"], :created_at=>Mon, 08 Apr 2019 21:32:34 +0000}>] 
+```
