@@ -2,7 +2,7 @@ OrientDB provides multiple solutions to achieve a RDBMS-like 1:n relation
 1. Create two classes and link them directly (unidirectional Link)
 2. Create a vertex-class and embed another class through a `:embedded_list` property
 3. Create two vertex-classes and connect them via an edge-class (bidirectional Link)
-## 1:N Unidirectiona Linking
+## 1:N Unidirection Linking
 Instead of joining database classes (the classic RDMS approach) orientdb provides a schema based  direct linking feature. 
 
 First create a proper schema
