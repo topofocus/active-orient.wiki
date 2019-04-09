@@ -18,5 +18,7 @@
   Use `Model.upsert` and - Model.`update`
 
  * ORD.create_edge is removed
+   Use Medel.create_edge instead
+
  * _Edge-Model_.create_edge accept only simple (single) arguments. 
   Support for Arrays as arguments has been droped
