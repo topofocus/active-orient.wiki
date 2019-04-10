@@ -1,8 +1,9 @@
 * Simplified Initialization
-  ORD= ActiveOrient::Init.connect   database: , user:, server:, port:
-  ActiveOrient::Model.keep_models_without_file = true
-  ActiveOrient::OrientDB.new  model_dir: 
-
+```ruby
+ ORD= ActiveOrient::Init.connect   database: , user:, server:, port:
+ ActiveOrient::Model.keep_models_without_file = true
+ ActiveOrient::OrientDB.new  model_dir: 
+```
 
 * ORD.`create_class`  
   The method `create_classes` is gone. ORD.`create_class` takes a list of symbols and returns the created Class-Constants. An optional block takes a **Class**.
