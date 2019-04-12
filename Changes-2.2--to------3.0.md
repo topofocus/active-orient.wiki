@@ -32,3 +32,5 @@
 
  * _Edge-Model_.create_edge accept only simple (single) arguments. 
   Support for Arrays as arguments has been droped
+ 
+ * Embedded Lists and -Sets can be manipulated with "<<"  (append) and "remove" 
