@@ -18,9 +18,13 @@
   has been removed. Use  `Model.property << item [,item, ..]` instead
 
  * Support for unsaved List-Elements in Lists
-   `Model.property` << Model2.new( some_attribute: some_value ) 
+>   `Model.property` << Model2.new( some_attribute: some_value ) 
 
-    creates the Model2-Document and assigns it unidirectional to Model
+   creates the Model2-Document and assigns it unidirectional to Model
+ * Embedded Lists and -Sets can be manipulated with "<<"  (append) and "remove" 
+
+
+   
  
  * ORD.`upsert` and ORD.`update` are not maintained anymore.
 
@@ -33,4 +37,4 @@
  * _Edge-Model_.create_edge accept only simple (single) arguments. 
   Support for Arrays as arguments has been droped
  
- * Embedded Lists and -Sets can be manipulated with "<<"  (append) and "remove" 
+ 
