@@ -16,12 +16,12 @@
 
  * ORD.`add_item_to_property`
   has been removed. Use  `Model.property << item [,item, ..]` instead
-
+ * Embedded Lists and -Sets can be manipulated with "<<"  (append) and "remove"
  * Support for unsaved List-Elements in Lists
 >   `Model.property` << Model2.new( some_attribute: some_value ) 
 
    creates the Model2-Document and assigns it unidirectional to Model
- * Embedded Lists and -Sets can be manipulated with "<<"  (append) and "remove" 
+ 
 
 
    
