@@ -68,3 +68,5 @@ A common solution to access connected nodes is provided through
 __*note:*__ `expand` overwrites other projections. 
 
 If one tries to mix it with other projections, OrientDB returns an error » Cannot execute a query with expand() together with other projections«.
+
+__*In Action:*__ Take a look at the modelfile 'model/tg/tag.rb' in the [Time-Graph Plugin](https://github.com/topofocus/orientdb_time_graph)
