@@ -49,6 +49,7 @@ __*note:*__ The `projection` is printed between `select` and `from`
 Expand enables the access of the contents of subqueries instead of their `rid`.
 
 In terms of the query to build, its a simple projection.
+> OrientQuery.expand 'something reasonable as string' 
 
 A common solution to access connected nodes is provided through 
 > OrientQuery.node ( :in -or- :out , Edge-Class, condition: {a conditon} )
