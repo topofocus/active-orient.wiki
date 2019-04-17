@@ -56,11 +56,11 @@ A common solution to access connected nodes is provided through
 
 ```
 > q= Q.new from: TestQuery, where:{ a: 2 , c: 'ufz' }
->  q.node
+>  q.nodes
  => "select  expand (  outE().in  ) from test_query where a = 2 and c = 'ufz' " 
-> q.node condition: {type: 7}
+> q.nodes condition: {type: 7}
  => "select  expand (  outE().in[ type = 7 ]  ) from test_query where a = 2 and c = 'ufz' " 
-> q.node :in, condition: {type: 7}
+> q.nodes :in, condition: {type: 7}
  => "select  expand (  inE().in[ type = 7 ]  ) from test_query where a = 2 and c = 'ufz' " 
-> q.node TestQuery, condition: {type: 7}
+> q.nodes TestQuery, condition: {type: 7}
  => "select  expand (  outE('test_query').in[ type = 7 ]  ) from test_query where a = 2 and c = 'ufz' " 
