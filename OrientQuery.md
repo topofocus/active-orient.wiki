@@ -52,9 +52,9 @@ In terms of the query to build, its a simple projection.
 > OrientQuery.expand 'something reasonable as string' 
 
 A common solution to access connected nodes is provided through 
-> OrientQuery.node ( :in -or- :out , Edge-Class, condition: {a conditon} )
+> OrientQuery.nodes ( :in -or- :out , Edge-Class, condition: {a conditon} )
 
-```
+```ruby
 > q= Q.new from: TestQuery, where:{ a: 2 , c: 'ufz' }
 >  q.nodes
  => "select  expand (  outE().in  ) from test_query where a = 2 and c = 'ufz' " 
@@ -64,3 +64,7 @@ A common solution to access connected nodes is provided through
  => "select  expand (  inE().in[ type = 7 ]  ) from test_query where a = 2 and c = 'ufz' " 
 > q.nodes TestQuery, condition: {type: 7}
  => "select  expand (  outE('test_query').in[ type = 7 ]  ) from test_query where a = 2 and c = 'ufz' " 
+```
+__*note:*__ `expand` overwrites other projections. 
+
+If one tries to mix it with other projections, OrientDB returns an error » Cannot execute a query with expand() together with other projections«.
