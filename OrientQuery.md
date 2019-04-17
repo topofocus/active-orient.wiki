@@ -1,7 +1,7 @@
 `OrientSupport::OrientQuery`is a simple but effective tool to create valid queries, not only for **`ActiveOrient`**. Its primary intention is to provide a mechanism to include ruby-objects into 
 custom queries and delegate the representation to `OrientQuery`. 
 
-In particular, `Model Classes` are converted to `database-classnames`, `ActiveOrient::Model-Objects?`
+In particular, `Model Classes` are converted to `database-classnames`. `ActiveOrient::Model-Objects`
 are represented through their `rrid`. Strings are correctly escaped.
 
 #### The standard case: provide query items as arguments and compile using `to_s`
