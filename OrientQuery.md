@@ -44,6 +44,22 @@ __*note:*__ The `projection` is printed between `select` and `from`
 ```
  __*note:*__ The directive `kind: 'traverse' ` changes the default `select` keyword
 
+#### Expand & Nodes
 
-# todo
-Access connected nodes 
+Expand enables the access of the contents of subqueries instead of their `rid`.
+
+In terms of the query to build, its a simple projection.
+
+A common solution to access connected nodes is provided through 
+> OrientQuery.node ( :in -or- :out , Edge-Class, condition: {a conditon} )
+
+```
+> q= Q.new from: TestQuery, where:{ a: 2 , c: 'ufz' }
+>  q.node
+ => "select  expand (  outE().in  ) from test_query where a = 2 and c = 'ufz' " 
+> q.node condition: {type: 7}
+ => "select  expand (  outE().in[ type = 7 ]  ) from test_query where a = 2 and c = 'ufz' " 
+> q.node :in, condition: {type: 7}
+ => "select  expand (  inE().in[ type = 7 ]  ) from test_query where a = 2 and c = 'ufz' " 
+> q.node TestQuery, condition: {type: 7}
+ => "select  expand (  outE('test_query').in[ type = 7 ]  ) from test_query where a = 2 and c = 'ufz' " 
