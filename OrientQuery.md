@@ -4,7 +4,7 @@ custom queries and delegate the representation to `OrientQuery`.
 In particular `Model Classes` are converted to `database-classnames`, `ActiveOrient::Model-Objects?`
 are represented through their `rrid`. Strings are correctly escaped.
 
-* The standard case: provide query items as arguments and compile using `to_s`
+#### The standard case: provide query items as arguments and compile using `to_s`
 ```ruby
 >  Q= OrientSupport::OrientQuery
 >  (q= Q.new from: TestQuery, where:{ a: 2 , c: 'ufz' }).to_s
@@ -19,7 +19,7 @@ Other possible formats: A single Object (TestQuery.first) or a String providing 
 ```
 changes the scope of the query.
 
-* Interactive mode: Start with a minimum and develop on the fly
+#### Interactive mode: Start with a minimum and develop on the fly
 ```ruby
 > q =  Q.new
 > q.from TestQuery          #=> "select  from test_query  "
@@ -31,10 +31,10 @@ changes the scope of the query.
 ```
 __*note:*__ The `projection` is printed between `select` and `from` 
 
-* Incremental Development of Subqueries
+#### Incremental Development of Subqueries
   Subqueries are a powerful but sometimes confusing matter.
 
- **`OrientQuery`accepts itself as argument to `:from`** 
+ *`OrientQuery`accepts itself as argument to `:from`*
  
 ```ruby
 >  q =  OrientSupport::OrientQuery.new from: TestQuery, where:{ a: 2 , c: 'ufz' }
