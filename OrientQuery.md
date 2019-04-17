@@ -70,3 +70,9 @@ __*note:*__ `expand` overwrites other projections.
 If one tries to mix it with other projections, OrientDB returns an error » Cannot execute a query with expand() together with other projections«.
 
 __*In Action:*__ Take a look at the modelfile 'model/tg/tag.rb' in the [Time-Graph Plugin](https://github.com/topofocus/orientdb_time_graph)
+
+## List of supported parameters
+
+* `projection, from, let, where, order, group_by, unwind, skip`   are primary query elements
+* `distinct, expand and modes` are included in `projection'
+* any other parameter is added to `misc`
