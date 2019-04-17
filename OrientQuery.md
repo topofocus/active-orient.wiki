@@ -1,0 +1,45 @@
+`OrientSupport::OrientQuery`is a simple but effective tool to create valid queries, not only for **`ActiveOrient`**
+
+* The standard case: provide query items as arguments and compile using `to_s`
+```ruby
+>  Q= OrientSupport::OrientQuery
+>  (q= Q.new from: TestQuery, where:{ a: 2 , c: 'ufz' }).to_s
+ => "select  from test_query where a = 2 and c = 'ufz' " 
+```
+__*note:*__ We provide the ActiveOrient-Class to `from`. 
+
+Other possible formats: A single Object (TestQuery.first) or a String providing a database-classname or a `rid`. Thus a simple
+``` ruby
+> q.from TestQuery.first
+ => "select  from #33:0 where a = 2 and c = 'ufz' " 
+```
+changes the scope of the query.
+
+* Interactive mode: Start with a minimum and develop on the fly
+```ruby
+> q =  Q.new
+> q.from TestQuery          #=> "select  from test_query  "
+> q.where << { a: 2}        #=> { changes the accessor »where« and returns the QueryObject }
+> q.order << { name: :asc } #=> { same here                                                }
+> q.projection << { "eval( 'amount * 120 / 100 - discount' )"=> 'finalPrice' }
+> q.to_s    
+  => "select eval( 'amount * 120 / 100 - discount' ) as finalPrice from test_query where a = 2 order by name asc"
+```
+__*note:*__ The `projection` is printed between `select` and `from` 
+
+* Incremental Development of Subqueries
+  Subqueries are a powerful but sometimes confusing matter.
+
+ **`OrientQuery`accepts itself as argument to `:from`** 
+ 
+```ruby
+>  q =  OrientSupport::OrientQuery.new from: TestQuery, where:{ a: 2 , c: 'ufz' }
+>  r =  OrientSupport::OrientQuery.new from: q , kind: 'traverse', projection: :day
+>  r.to_s 
+ => "traverse day from  ( select  from test_query where a = 2 and c = 'ufz'  )   "
+```
+ __*note:*__ The directive `kind: 'traverse' ` changes the default `select` keyword
+
+
+# todo
+Access connected nodes 
