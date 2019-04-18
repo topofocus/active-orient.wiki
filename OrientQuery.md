@@ -55,6 +55,7 @@ This is exactly what `OrientQuery.nodes` supports.
 ```ruby
 > start_node = Date.new(2018,4,25).to_tg
 > traverse_query = Q.new kind: 'traverse', from: start_node, while: '$depth <= 3'
+
 > traverse_query.nodes :out, via: TG::GRID_OF, expand: false
 >  => "traverse  outE('tg_grid_of').in  from #82:8927  while $depth <= 3 " 
 
