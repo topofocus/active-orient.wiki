@@ -12,7 +12,7 @@ are represented through their `rrid`. Strings are correctly escaped.
 ```
 __*note:*__ We provide the ActiveOrient-Class to `from`. 
 
-Other possible formats: A single Object (TestQuery.first) or a String providing a database-classname or a `rid`. Thus a simple
+Supported formats: A single Object (TestQuery.first) or a String providing a database-classname or a `rid`. Thus a simple
 ``` ruby
 > q.from TestQuery.first
  => "select  from #33:0 where a = 2 and c = 'ufz' " 
