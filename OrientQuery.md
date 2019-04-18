@@ -52,22 +52,22 @@ In terms of the query to build, its a simple projection.
 > OrientQuery.expand 'something reasonable as string' 
 
 A common solution to access connected nodes is provided through 
-> OrientQuery.nodes ( :in -or- **:out** , Edge-Class, where: {a conditon}, expand: **true** -or- false )
+> OrientQuery.nodes ( :in -or- **:out** , via: Edge-Class, where: {a conditon}, expand: **true** -or- false )
 
 ```ruby
 > q= Q.new from: TestQuery, where:{ a: 2 , c: 'ufz' }
 >  q.nodes
  => "select  expand (  outE().in  ) from test_query where a = 2 and c = 'ufz' " 
-> q.nodes condition: {type: 7}
+> q.nodes where: {type: 7}
  => "select  expand (  outE().in[ type = 7 ]  ) from test_query where a = 2 and c = 'ufz' " 
-> q.nodes :in, condition: {type: 7}
+> q.nodes :in, where: {type: 7}
  => "select  expand (  inE().in[ type = 7 ]  ) from test_query where a = 2 and c = 'ufz' " 
-> q.nodes TestQuery, condition: {type: 7}
+> q.nodes :out, via: TestQuery, where: {type: 7}
  => "select  expand (  outE('test_query').in[ type = 7 ]  ) from test_query where a = 2 and c = 'ufz' " 
 ```
 __*note:*__ `expand` overwrites other projections. 
 
-If one tries to mix it with other projections, OrientDB returns an error » Cannot execute a query with expand() together with other projections«.
+If one tries to mix it with other projections, OrientDB returns an error » Cannot execute a query with expand() together with other projections«. However, without expanding (see below) multible `nodes` can accessed.
 
 __*In Action:*__ Take a look at the modelfile 'model/tg/tag.rb' in the [Time-Graph Plugin](https://github.com/topofocus/orientdb_time_graph)
 
@@ -78,7 +78,7 @@ For customizing, one can simply replace some parts. __OR__  it can dynamically b
 ```ruby
 > start_node = Date.new(2018,4,25).to_tg
 > traverse_query = Q.new kind: 'traverse', from: start_node, while: '$depth <= 3'
-> traverse_query.nodes :out, TG::GRID_OF, expand: false
+> traverse_query.nodes :out, via: TG::GRID_OF, expand: false
   => "traverse  outE('tg_grid_of').in  from #82:8927  while $depth <= 3 " 
 > the_query = Q.new from: traverse_query, where: '$depth >=1' 
 > pp ORD.execute{ the_query.to_s }.map &:to_human
