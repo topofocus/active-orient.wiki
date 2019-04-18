@@ -52,7 +52,7 @@ In terms of the query to build, its a simple projection.
 > OrientQuery.expand 'something reasonable as string' 
 
 A common solution to access connected nodes is provided through 
-> OrientQuery.nodes ( :in -or- :out , Edge-Class, condition: {a conditon} )
+> OrientQuery.nodes ( :in -or- **:out** , Edge-Class, where: {a conditon}, expand: **true** -or- false )
 
 ```ruby
 > q= Q.new from: TestQuery, where:{ a: 2 , c: 'ufz' }
@@ -71,8 +71,26 @@ If one tries to mix it with other projections, OrientDB returns an error » Cann
 
 __*In Action:*__ Take a look at the modelfile 'model/tg/tag.rb' in the [Time-Graph Plugin](https://github.com/topofocus/orientdb_time_graph)
 
+#### Traverse and while
+
+The query `select  from  ( traverse outE('tg_grid_of').in from #82:8927  while $depth <= 3  )  where $depth >=1 ` spans across the grids of the TimeGraph  plugin. The `traverse`part is simply a `nodes` pattern, used as subquery for a classical `SQL-where`-Query.
+For customizing, one can simply replace some parts. __OR__  it can dynamically build with `OrientQuery`:
+```ruby
+> start_node = Date.new(2018,4,25).to_tg
+> traverse_query = Q.new kind: 'traverse', from: start_node, while: '$depth <= 3'
+> traverse_query.nodes :out, TG::GRID_OF, expand: false
+  => "traverse  outE('tg_grid_of').in  from #82:8927  while $depth <= 3 " 
+> the_query = Q.new from: traverse_query, where: '$depth >=1' 
+> pp ORD.execute{ the_query.to_s }.map &:to_human
+ INFO->select  from  ( traverse  outE('tg_grid_of').in  from #82:8927  while $depth <= 3  )  where $depth >=1 
+["<Tag[83:8927]: in: {TG::DAY_OF=>1, TG::GRID_OF=>1}, out: {ML::L_OHLC=>1, TG::GRID_OF=>1}, value : 26>",
+ "<Tag[84:8927]: in: {TG::DAY_OF=>1, TG::GRID_OF=>1}, out: {ML::L_OHLC=>1, TG::GRID_OF=>1}, value : 27>",
+ "<Tag[85:8927]: in: {TG::DAY_OF=>1, TG::GRID_OF=>1}, out: {TG::GRID_OF=>1}, value : 28>"]
+ 
+
 ## List of supported parameters
 
 * `projection, from, let, where, order, group_by, unwind, skip`   are primary query elements
 * `distinct, expand and modes` are included in `projection'
 * any other parameter is added to `misc`
+
