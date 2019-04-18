@@ -33,5 +33,5 @@
 
  * _Edge-Model_.`create_edge` accept only simple (single) arguments. 
     Support for Arrays as arguments has been dropped
- *  _OrientQuery_.`nodes` creates a `outE(Edge_Class).in[condition]` btw a `inE(Edge_Class).out[condition] Projection for queries
+ *  _OrientQuery_.`nodes` creates a `outE(Edge_Class).in[condition]` btw a `inE(Edge_Class).out[condition]` Projection for queries
  
