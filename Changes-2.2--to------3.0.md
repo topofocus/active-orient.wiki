@@ -18,23 +18,20 @@
   has been removed. Use  `Model.property << item [,item, ..]` instead
  * Embedded Lists and -Sets can be manipulated with "<<"  (append) and "remove"
  * Support for unsaved List-Elements in Lists
->   `Model.property` << Model2.new( some_attribute: some_value ) 
-
+```
+   Model.{some_property} << Model2.new( some_attribute: some_value ) 
+```
    creates the Model2-Document and assigns it unidirectional to Model
- 
-
-
-   
  
  * ORD.`upsert` and ORD.`update` are not maintained anymore.
 
-   Use `Model.upsert` and - Model.`update`
+   Use _Model_.`upsert` and - _Model_.`update`
 
  * ORD.create_edge is removed
 
-   Use Model.create_edge instead
+   Use `Model.create_edge` instead
 
- * _Edge-Model_.create_edge accept only simple (single) arguments. 
-  Support for Arrays as arguments has been droped
- 
+ * _Edge-Model_.`create_edge` accept only simple (single) arguments. 
+    Support for Arrays as arguments has been dropped
+ *  _OrientQuery_.`nodes` creates a `outE(Edge_Class).in[condition]` btw a `inE(Edge_Class).out[condition] Projection for queries
  
