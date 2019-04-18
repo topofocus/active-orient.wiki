@@ -62,17 +62,17 @@ This is exactly what `OrientQuery.nodes` supports.
    => select  from  ( traverse  outE('tg_grid_of').in  from #82:8927  while $depth <= 3  )  where $depth >=1 
 ```
 
-Expand enables the access of the contents of subqueries instead of their `rid`. Its commonly used when accessing nodes and the therefor the default of `nodes`
+Expand enables the access of the contents of subqueries instead of their `rid`. Its commonly used when accessing nodes and therefor the default of `nodes`
 ```ruby
-> q= Q.new from: TestQuery, where:{ a: 2 , c: 'ufz' }
+> q= Q.new from: TestQuery
 >  q.nodes
- => "select  expand (  outE().in  ) from test_query where a = 2 and c = 'ufz' " 
+ => "select  expand (  outE().in  ) from test_query " 
 > q.nodes where: {type: 7}
- => "select  expand (  outE().in[ type = 7 ]  ) from test_query where a = 2 and c = 'ufz' " 
+ => "select  expand (  outE().in[ type = 7 ]  ) from test_query " 
 > q.nodes :in, where: {type: 7}
- => "select  expand (  inE().in[ type = 7 ]  ) from test_query where a = 2 and c = 'ufz' " 
-> q.nodes :out, via: TestQuery, where: {type: 7}
- => "select  expand (  outE('test_query').in[ type = 7 ]  ) from test_query where a = 2 and c = 'ufz' " 
+ => "select  expand (  inE().out[ type = 7 ]  ) from test_query  " 
+> q.nodes :out, via: TEST_EDGE, where: {type: 7}
+ => "select  expand (  outE('test_edge').in[ type = 7 ]  ) from test_query " 
 ```
 __*note:*__ `expand` overwrites other projections. 
 
