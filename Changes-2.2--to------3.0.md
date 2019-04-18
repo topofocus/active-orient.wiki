@@ -23,15 +23,11 @@
 ```
    creates the Model2-Document and assigns it unidirectional to Model
  
- * ORD.`upsert` and ORD.`update` are not maintained anymore.
+ * _Model_.`upsert` and - _Model_.`update` replace ORD.`upsert` and ORD.`update`, 
 
-   Use _Model_.`upsert` and - _Model_.`update`
+ *  _EdgeClass_.`create_edge`  instead of ORD.create_edge 
 
- * ORD.create_edge is removed
-
-   Use `Model.create_edge` instead
-
- * _Edge-Model_.`create_edge` accept only simple (single) arguments. 
+ * _EdgeClass_.`create_edge` accepts only simple (single) arguments. 
     Support for Arrays as arguments has been dropped
  *  _OrientQuery_.`nodes` creates a `outE(Edge_Class).in[condition]` btw a `inE(Edge_Class).out[condition]` Projection for queries
 
