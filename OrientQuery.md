@@ -86,7 +86,7 @@ For customizing, one can simply replace some parts. __OR__  it can dynamically b
 ["<Tag[83:8927]: in: {TG::DAY_OF=>1, TG::GRID_OF=>1}, out: {ML::L_OHLC=>1, TG::GRID_OF=>1}, value : 26>",
  "<Tag[84:8927]: in: {TG::DAY_OF=>1, TG::GRID_OF=>1}, out: {ML::L_OHLC=>1, TG::GRID_OF=>1}, value : 27>",
  "<Tag[85:8927]: in: {TG::DAY_OF=>1, TG::GRID_OF=>1}, out: {TG::GRID_OF=>1}, value : 28>"]
- 
+``` 
 
 ## List of supported parameters
 
