@@ -33,6 +33,6 @@
  *  Vertex.`nodes`  jumps to adjacent vertices. (Filtering is applied, too) 
 
  *  Improved `to_human` methods for Vertices and Edges
- *  Model_Class.query_database and Model_Object.query return an `ActiveSupport::Array`, any method defined in a model-file is thus delegated to the returned collection.
+ *  Model_Class.`query_database` and Model_Object.`query` return an `ActiveSupport::Array`, any method defined in a model-file is thus delegated to the returned collection.
 
  
