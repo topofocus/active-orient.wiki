@@ -11,7 +11,6 @@ Data Management
 * [Joining Tables](Joining-Tables)
 * [Links and Link Lists](Links-and-Link-Lists)
 * [Relations](Relations)
-* [Edges](Edges)
 * [Bidirectional Connections](Bidirectional-Connections)
 
 Query the Database
