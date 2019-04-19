@@ -44,6 +44,46 @@ __*note:*__ The `projection` is printed between `select` and `from`
 ```
  __*note:*__ The directive `kind: 'traverse' ` changes the default `select` keyword
 
+
+Further sub-queries can be introduced as  »let-block«.
+
+```ruby
+  q = Q.new from: 'ModelQuery'
+  q.let << "$city = adress.city"
+  q.where = "$city.country.name = 'Italy' OR $city.country.name = 'France'"
+  q.to_s
+  # => select from ModelQuery let $city = adress.city where $city.country.name = 'Italy' OR $city.country.name = 'France'
+```
+
+or
+
+```ruby
+  q =  Q.new
+  q.let << {a: Q.new( from: '#5:0' ) }
+  q.let << {b: Q.new( from: '#5:1' ) }
+  q.let << '$c= UNIONALL($a,$b) '
+  q.projection << 'expand( $c )'
+  q.to_s  # => select expand( $c ) let $a = ( select from #5:0 ), $b = ( select from #5:1 ), $c= UNIONALL($a,$b)
+```
+
+or
+
+```ruby
+  last_12_open_interest_records = Q.new from: OpenInterest, 
+					order: { fetch_date: :desc } , limit: 12
+  bunch_of_contracts = Q.new from: last_12_open_interest_records, 
+			      projection: 'expand( contracts )'
+  distinct_contracts = Q.new from: bunch_of_contracts, 
+			      projection: 'expand( distinct(@rid) )'
+
+  distinct_contracts.to_s
+   => "select expand( distinct(@rid) ) from ( select expand( contracts ) from ( select  from open_interest order by fetch_date desc limit 12 ) ) "
+
+```
+
+
+
+
 #### Nodes
 
 Vertices are connected through Edges. We call such connected Vertices »Nodes«. `OrientQuery` supports
