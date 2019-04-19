@@ -30,6 +30,7 @@
  * _EdgeClass_.`create_edge` accepts only simple (single) arguments. 
     Support for Arrays as arguments has been dropped
  *  _OrientQuery_.`nodes` creates a `outE(Edge_Class).in[condition]` btw a `inE(Edge_Class).out[condition]` Projection for queries
+ *  Vertex.`nodes`  jumps to adjacent vertices. (Filtering is applied, too) 
 
  *  Improved `to_human` methods for Vertices and Edges
  *  Model_Class.query_database and Model_Object.query return an `ActiveSupport::Array`, any method defined in a model-file is thus delegated to the returned collection.
