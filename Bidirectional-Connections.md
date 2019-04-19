@@ -3,7 +3,7 @@ If a Vertex is loaded, its edges are present in the `ActiveOrient::Model`.
 Lets focus on a sample Vertex
 
 ``` ruby
-> v  => #<V2:0x00000000032c8c58 @metadata={:type=>"d", :class=>"v2", :version=>2, 
+> v  => <V2:0x00000000032c8c58 @metadata={:type=>"d", :class=>"v2", :version=>2, 
                                 :fieldTypes=>"in_e2=g", :cluster=>36, :record=>0, 
                                 :edges=>{:in=>["e2"], :out=>[]}}, 
          @attributes={:node=>4, :in_e2=>["#52:0"]}> 
