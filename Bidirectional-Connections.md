@@ -25,13 +25,13 @@ After loading the vertex, no information is provided about connected Vertices (N
 After checking the provided `via:` parameter,  `Vertex.node` delegates the task to [OrientQuery](OrientQuery).
 
 ``` ruby
-> v.nodes( :in, via: /e/, expand: true).map &:to_human
+> v.nodes( :in, via: /e/, expand: true). &.to_human
    INFO->select  expand (  inE('e2').out  ) from #36:0  
   => ["<V1[25:0]: out: {E2=>10}, item : 1>"]
 ```
 #### Vertex.nodes can be chained
 ``` ruby
-> pp v.nodes( :in, via: /e/, expand: true).nodes( :out, via: /e2/ , expand: true).map &:to_human    
+> pp v.nodes( :in, via: /e/, expand: true).nodes( :out, via: /e2/ , expand: true) &.to_human    
   INFO->select  expand (  inE('e2').out  ) from #36:0  
   INFO->select  expand (  outE('e2').in  ) from #25:0  
 [["<V2[33:0]: in: {E2=>1}, node : 1>",
@@ -60,4 +60,4 @@ After checking the provided `via:` parameter,  `Vertex.node` delegates the task 
  
 Instead a Regular Expression an Edge-Class can be provided to `:via`.
 
- 
+__*note:*__ Vertex.nodes() retruns a `ActiveSupport::Array`. Any method of `V` is delegated and thus applied on the collection. 
