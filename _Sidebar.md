@@ -10,7 +10,7 @@ Overview
 Data Management
 * [Joining Tables](Joining-Tables)
 * [Links and Link Lists](Links-and-Link-Lists)
-* [1:N Relation](1:N-Relation)
+* [Relations](Relations)
 * [Edges](Edges)
 * [Bidirectional Connections](Bidirectional-Connections)
 
