@@ -25,7 +25,7 @@ After loading the vertex, no information is provided about connected Vertices (N
 After checking the provided `via:` parameter,  `Vertex.node` delegates the task to [OrientQuery](OrientQuery).
 
 ``` ruby
-> v.nodes( :in, via: /e/, expand: true). &.to_human
+> v.nodes( :in, via: /e/, expand: true) &.to_human
    INFO->select  expand (  inE('e2').out  ) from #36:0  
   => ["<V1[25:0]: out: {E2=>10}, item : 1>"]
 ```
