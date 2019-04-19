@@ -60,4 +60,6 @@ After checking the provided `via:` parameter,  `Vertex.node` delegates the task 
  
 Instead a Regular Expression an Edge-Class can be provided to `:via`.
 
-__*note:*__ Vertex.nodes() returns a `ActiveSupport::Array`. Any method of `V` is delegated and thus applied to the collection. 
+__*note1:*__ Vertex.nodes() returns a `ActiveSupport::Array`. Any method of `V` is delegated and thus applied to the collection. 
+
+__*note2*__ [Vertex.match](Match) provides an alternative approach to access connected data.
