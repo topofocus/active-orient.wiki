@@ -51,7 +51,7 @@ queries following Edges. In terms of the query a Node can be adressed with an `i
 or an `outE({edge_class}.in` expression in the `projection`part of the query.
 
 This is exactly what `OrientQuery.nodes` supports.
-> OrientQuery.nodes ( :in -or- **:out** , via: {Edge-Class}, where: {a conditon}, expand: {**true** -or- false} )
+> OrientQuery.nodes ( :in -or- **:out** , via: {Edge-Class}, where: {a condition}, expand: {**true** -or- false} )
 ```ruby
 > start_node = Date.new(2018,4,25).to_tg
 > traverse_query = Q.new kind: 'traverse', from: start_node, while: '$depth <= 3'
