@@ -1,5 +1,5 @@
 [Changes 2.2 -> 3.0](Changes-2.2--to------3.0)
-
+{Changelog](Changlog-after-Gem-0.79)
 Overview
 * [Setup & Initialization](Initialization)
 * [Database Classes](Database-Classes)
