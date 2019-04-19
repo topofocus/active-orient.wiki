@@ -32,5 +32,6 @@
  *  _OrientQuery_.`nodes` creates a `outE(Edge_Class).in[condition]` btw a `inE(Edge_Class).out[condition]` Projection for queries
 
  *  Improved `to_human` methods for Vertices and Edges
+ *  Model_Class.query_database and Model_Object.query return an `ActiveSupport::Array`, any method defined in a model-file is thus delegated to the returned collection.
 
  
