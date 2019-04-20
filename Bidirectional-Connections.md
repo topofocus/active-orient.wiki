@@ -1,4 +1,4 @@
-If a Vertex is loaded, its edges are present in the `ActiveOrient::Model`.
+If a Vertex is loaded, its edges are present in the `ActiveOrient::Model`-Record.
 
 Lets focus on a sample Vertex
 
@@ -9,8 +9,8 @@ Lets focus on a sample Vertex
          @attributes={:node=>4, :in_e2=>["#52:0"]}> 
 ```
 `ActiveOrient`provides two representations of connected Edges: The `:edges` Metadata property
-and the named attribute  `in_e2`. The connected Edge-Class is known and even the `rid's`if the
-Edges. 
+and the named attribute  `in_e2`. The connected Edge-Class and even the `rid's`if the
+Edges are present. 
 
 ### Vertex.nodes
 After loading the vertex, no information is provided about connected Vertices (Nodes).
@@ -57,9 +57,25 @@ After checking the provided `via:` parameter,  `Vertex.node` delegates the task 
   "<V2[33:1]: in: {E2=>1}, node : 9>",
   "<V2[34:1]: in: {E2=>1}, node : 10>"]]
 ```
+Unfortunately, this approach requires one query per traversed layer. 
  
 Instead a Regular Expression an Edge-Class can be provided to `:via`.
 
 __*note1:*__ Vertex.nodes() returns a `ActiveSupport::Array`. Any method of `V` is delegated and thus applied to the collection. 
 
 __*note2*__ [Vertex.match](Match) provides an alternative approach to access connected data.
+
+__*note3*__ The approach of nodes focuses on outE().in and inE().out
+
+The database offers additional traversal options
+   
+   * OutE: Vertex to outgoing edges 
+   * InE:  Vertex to incoming edges 
+   * BothE: Vertex to all edges
+   * InV: Edge to Vertex (end point)
+   * OutV: Edge to Vertex (starting point) 
+   * BothV: Edge to Vertex (both sizes) 
+   * Out:  Vertex to Vertex (outgoing edges). Same as outE().inV()
+   * In:  Vertex to Vertex (incoming edges). Same as outE().inV()
+   * Both: Vertex to Vertex (all directions)
+
