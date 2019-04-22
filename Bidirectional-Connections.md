@@ -57,7 +57,7 @@ After checking the provided `via:` parameter,  `Vertex.node` delegates the task 
   "<V2[33:1]: in: {E2=>1}, node : 9>",
   "<V2[34:1]: in: {E2=>1}, node : 10>"]]
 ```
-Unfortunately, this approach requires one query per traversed layer. 
+Unfortunately, this approach fires one query per traversed layer. 
  
 Instead a Regular Expression an Edge-Class can be provided to `:via`, ie. `v.nodes :in, via: E2 `
 
