@@ -9,7 +9,7 @@ Lets focus on a sample Vertex
          @attributes={:node=>4, :in_e2=>["#52:0"]}> 
 ```
 `ActiveOrient`provides two representations of connected Edges: The `:edges` Metadata property
-and the named attribute  `in_e2`. The connected Edge-Class and even the `rid's`if the
+and the named attribute  `in_e2`. The connected Edge-Classes and even the `rid's`if the
 Edges are present. 
 
 ### Vertex.nodes
