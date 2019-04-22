@@ -69,13 +69,13 @@ __*note3*__ The approach of nodes focuses on outE().in and inE().out
 
 The database offers additional traversal options
    
-   * OutE: Vertex to outgoing edges 
-   * InE:  Vertex to incoming edges 
-   * BothE: Vertex to all edges
-   * InV: Edge to Vertex (end point)
-   * OutV: Edge to Vertex (starting point) 
-   * BothV: Edge to Vertex (both sizes) 
-   * Out:  Vertex to Vertex (outgoing edges). Same as outE().inV()
-   * In:  Vertex to Vertex (incoming edges). Same as outE().inV()
-   * Both: Vertex to Vertex (all directions)
+   * `outE`: Vertex to outgoing edges 
+   * `inE`:  Vertex to incoming edges 
+   * `bothE`: Vertex to all edges
+   * `inV`: Edge to Vertex (end point)
+   * `outV`: Edge to Vertex (starting point) 
+   * `bothV`: Edge to Vertex (both sizes) 
+   * `out`:  Vertex to Vertex (outgoing edges). Same as outE().inV()
+   * `in`:  Vertex to Vertex (incoming edges). Same as outE().inV()
+   * `both`: Vertex to Vertex (all directions)
 
