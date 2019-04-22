@@ -59,7 +59,7 @@ After checking the provided `via:` parameter,  `Vertex.node` delegates the task 
 ```
 Unfortunately, this approach requires one query per traversed layer. 
  
-Instead a Regular Expression an Edge-Class can be provided to `:via`.
+Instead a Regular Expression an Edge-Class can be provided to `:via`, ie. `v.nodes :in, via: TG::Node `
 
 __*note1:*__ Vertex.nodes() returns a `ActiveSupport::Array`. Any method of `V` is delegated and thus applied to the collection. 
 
