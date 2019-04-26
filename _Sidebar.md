@@ -16,6 +16,7 @@ Data Management
 
 Query the Database
 * [OrientQuery](OrientQuery)
+* [Simple Graphs](Simple-Graphs)
 * [Match](Match)
 
 Misc
