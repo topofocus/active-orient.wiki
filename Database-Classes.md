@@ -18,19 +18,24 @@ ActiveOrient provides a  simple API to create classes and class-hierarchies
 
 > ORD.create_class(class_name or list_of class_names ){ BaseClass }
 
+> {BaseClass}.create_class class_names
+
+`V` and `E` are always present after creating a database. Thus
+
  ```ruby
-ORD.create_class        'class_document_name'  # creates a basic document-class 
+ORD.create_class        'class_document_name'  # creates a abstract document-class 
                                                # and maps it to ClassDocumentName
-ORD.create_vertex_class 'vertex_name'          # creates a vertex-class
+
+V.create_class 'vertex_name'                   # creates a vertex-class
                                                # and maps it to VertexName
-ORD.create_edge_class   'edge_name'            # creates an edge-class, providing bidirectional links between documents
+E.create_class   'edge_name'                   # creates an edge-class, providing bidirectional links between documents
 29.03.(08:08:46) INFO->CREATE CLASS edge_name EXTENDS E
  => EdgeName 
 
 ```
 Create multiple database-classes at once and display hierarchy and existing Ruby-Classes
 ```ruby
-ORD.create_class(:base, :first_list, :second_list ){ V }
+V.create_class(:base, :first_list, :second_list )
 29.03.(06:19:08) INFO->CREATE CLASS base EXTENDS V
 29.03.(06:19:09) INFO->CREATE CLASS first_list EXTENDS V
 29.03.(06:19:09) INFO->CREATE CLASS second_list EXTENDS V
@@ -60,8 +65,8 @@ Database Class  ->  ActiveOrient ClassName
 
 The creation of extended classes is not limited to `E` and `V`. 
 ```ruby
-  ORD.create_class  :sector
-  ORD.create_class(  :industry, :category, :subcategory ){ Sector }
+  V.create_class  :sector
+  Sector.create_class :industry, :category, :subcategory 
   
   Industry.create name: 'Communications'   #--->   Create an Industry-Record with the attribute "name"
   Sector.where  name: 'Communications'	   #--->   an Array with the Industry-Object
@@ -72,7 +77,7 @@ The creation of extended classes is not limited to `E` and `V`.
 
 The name given in the `create-class`-Statement becomes the DatabaseClassname. 
 
-The default action is to camelizeit, ie:  `ORD.create_class(:hut_ab)` generates a Ruby-Class `HutAb`. 
+The default action is to camelized, ie:  `V.create_class(:hut_ab)` generates a Ruby-Class `HutAb`. 
 
 This can be customized in the `naming_convention`-class-method.
 
@@ -112,7 +117,7 @@ to activate the namespace "HC" run
 module HC; end
 ActiveOrient::Init.define_namespace { HC }
  => HC 
-ORD.create_vertex_class :new_list
+V.create_vertex_class :new_list
 INFO->CREATE CLASS hc_new_list EXTENDS V
  => HC::NewList 
 puts ActiveOrient::show_classes
