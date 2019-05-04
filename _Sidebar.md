@@ -18,8 +18,10 @@ Query the Database
 * [OrientQuery](OrientQuery)
 * [Simple Graphs](Simple-Graphs)
 * [Match](Match)
+
 Public API
  * Database
  * Model
+
 Misc
 * [Experiments GratefulDeadConcerts](Experiments-with-the-GratefuldDeadConcterts-database)
