@@ -40,5 +40,5 @@ Delete
  # any document of database class
  T.delete all: true
 ```
-```
+(remember: if a vertex is deleted, any connected edges are removed, too)
 
