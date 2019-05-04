@@ -9,7 +9,7 @@ Klass.create_class {class_name [, class_name}, ...]}                     ## crea
  E.create_class class_names                      # creates edge classes
 ```
 
-Create and update of documents
+Creation and update of a single document
 
 ```ruby
  V.create_class :t 
