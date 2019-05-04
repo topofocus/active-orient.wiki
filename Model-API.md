@@ -16,7 +16,7 @@ Creation and update of a single document
  t = T.create  property: value , (...)         # creates a document, attributes go into the Hash
  t.update  property: value                     # updates the document, 
 # or
- t.{property] = {value}
+ t.{property} = {value}
  t.save
 ```
  Update and Upsert ( query database and modify accordingly )
