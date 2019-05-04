@@ -1,4 +1,4 @@
-Public API for ActivOrient::Base-Model Objects
+Public API for ActiveOrient::Base-Model Objects
 
 Create a database class  
 ```ruby
