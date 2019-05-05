@@ -35,7 +35,7 @@ Delete
  t.delete
 
  # several documents
- T.delete where: {attr: 'value'}
+ T.delete where: {attr: 'value'}  || T.delete where: 'a valid condition'
 
  # any document of database class
  T.delete all: true
