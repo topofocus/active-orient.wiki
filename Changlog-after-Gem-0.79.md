@@ -3,5 +3,5 @@
 ``` ruby
   SomeClass.delete all: true   # leads to an empty class
 ```
-* Edge.create:  To put attributes (properties) to the edge, the keyword »set« is used
-  We are using the same syntax then OrientDB#CreateEdge. As for Vertex#Create, the keyword :set is optional.
+* Edge.create:  To put attributes (properties) to the edge, the keyword »set« is used.
+  We are following the syntax of OrientDB#CreateEdge. As for Vertex#Create, the keyword :set is optional.
