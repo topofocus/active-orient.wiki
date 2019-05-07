@@ -6,3 +6,7 @@
 * Edge.create:  To put attributes (properties) to the edge, the keyword »set« is used.
   We are following the syntax of OrientDB#CreateEdge. As for Vertex#Create, the keyword :set is optional.
 * ORD.create_vertex, ORD.create_edge (file: class_utils.rb):: removed in favor of Vertex.create and Edge.create
+* ActiveOrient::Model Objects respond to `to_human`, which is alias by `to_s`
+* Vertex.edges selects adjacent edges by /pattern/ or by EDGE_CLASS. If a pattern is used, inheritance is 
+respected. If a EDGE_CLASS is used, only edges of this particular class are selected. 
+ 
