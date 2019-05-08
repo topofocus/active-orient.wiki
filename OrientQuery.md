@@ -7,25 +7,28 @@ are represented through their `rrid`. Strings are correctly escaped.
 #### The standard case: provide query items as arguments and compile using `to_s`
 ```ruby
 >  Q= OrientSupport::OrientQuery
->  (q= Q.new from: TestQuery, where:{ a: 2 , c: 'ufz' }).to_s
- => "select  from test_query where a = 2 and c = 'ufz' " 
+>  Q.new( from: TestQuery, where:{ a: 2 , c: 'ufz' }).to_s
+# is identical to
+>  Q.new.from( TestQuery)
+        .where( a:2, c: 'ufz')
+        .to_s
+ => "select from test_query where a = 2 and c = 'ufz' " 
 ```
-__*note:*__ We provide the ActiveOrient-Class to `from`. 
+__*note:*__ We provide the ActiveOrient-Class to `from`. Its translated to the database_class.
 
-Supported formats: A single Object (TestQuery.first) or a String providing a database-classname or a `rid`. Thus a simple
+Translation is supported for Classes and Object-Instances. 
 ``` ruby
-> q.from TestQuery.first
- => "select  from #33:0 where a = 2 and c = 'ufz' " 
+> Q.new.from( TestQuery.first)
+ => "select  from #33:0 "
 ```
-changes the scope of the query.
 
 #### Interactive mode: Start with a minimum and develop on the fly
 ```ruby
 > q =  Q.new
-> q.from TestQuery          #=> "select  from test_query  "
-> q.where << { a: 2}        #=> { changes the accessor »where« and returns the QueryObject }
-> q.order << { name: :asc } #=> { same here                                                }
-> q.projection << { "eval( 'amount * 120 / 100 - discount' )"=> 'finalPrice' }
+> q.from TestQuery           #=> "select  from test_query  "
+> q.where  a: 2              #=> { add a condition }
+> q.order  name: :asc        #=> { order the result set }                                       }
+> q.projection  "eval( 'amount * 120 / 100 - discount' )"=> 'finalPrice'  # calculate something
 > q.to_s    
   => "select eval( 'amount * 120 / 100 - discount' ) as finalPrice from test_query where a = 2 order by name asc"
 ```
@@ -37,10 +40,9 @@ __*note:*__ The `projection` is printed between `select` and `from`
  *`OrientQuery`accepts itself as argument to `:from`*
  
 ```ruby
->  q =  OrientSupport::OrientQuery.new from: TestQuery, where:{ a: 2 , c: 'ufz' }
->  r =  OrientSupport::OrientQuery.new from: q , kind: 'traverse', projection: :day
->  r.to_s 
- => "traverse day from  ( select  from test_query where a = 2 and c = 'ufz'  )   "
+>  q =  Q.new from: TestQuery, where:{ a: 2 , c: 'ufz' }
+>  Q.new( from: q , kind: 'traverse', projection: :day).to_s
+ => "traverse day from ( select from test_query where a = 2 and c = 'ufz' ) "
 ```
  __*note:*__ The directive `kind: 'traverse' ` changes the default `select` keyword
 
@@ -48,10 +50,10 @@ __*note:*__ The `projection` is printed between `select` and `from`
 Further sub-queries can be introduced as  »let-block«.
 
 ```ruby
-  q = Q.new from: 'ModelQuery'
-  q.let << "$city = adress.city"
-  q.where = "$city.country.name = 'Italy' OR $city.country.name = 'France'"
-  q.to_s
+  q = Q.new .from( 'ModelQuery')
+      .let(  "$city = adress.city" )
+      .where(  "$city.country.name = 'Italy' OR $city.country.name = 'France'" )
+      .to_s
   # => select from ModelQuery let $city = adress.city where $city.country.name = 'Italy' OR $city.country.name = 'France'
 ```
 
@@ -59,10 +61,10 @@ or
 
 ```ruby
   q =  Q.new
-  q.let << {a: Q.new( from: '#5:0' ) }
-  q.let << {b: Q.new( from: '#5:1' ) }
-  q.let << '$c= UNIONALL($a,$b) '
-  q.projection << 'expand( $c )'
+  q.let a: Q.new( from: '#5:0' ) 
+  q.let b: Q.new( from: '#5:1' ) 
+  q.let  '$c= UNIONALL($a,$b) '
+  q.expand( '$c')
   q.to_s  # => select expand( $c ) let $a = ( select from #5:0 ), $b = ( select from #5:1 ), $c= UNIONALL($a,$b)
 ```
 
@@ -93,9 +95,8 @@ or an `outE({edge_class}.in` expression in the `projection`part of the query.
 This is exactly what `OrientQuery.nodes` supports.
 > OrientQuery.nodes ( :in -or- **:out** , via: {Edge-Class}, where: {a condition}, expand: {**true** -or- false} )
 ```ruby
-> start_node = Date.new(2018,4,25).to_tg
+> start_node = Date.new(2018,4,25).to_tg    # select item in OrientDB-TimeGraph
 > traverse_query = Q.new kind: 'traverse', from: start_node, while: '$depth <= 3'
-
 > traverse_query.nodes :out, via: TG::GRID_OF, expand: false
 >  => "traverse  outE('tg_grid_of').in  from #82:8927  while $depth <= 3 " 
 
@@ -115,7 +116,7 @@ Expand enables the access of the contents of subqueries instead of their `rid`. 
 > q.nodes :out, via: TEST_EDGE, where: {type: 7}
  => "select  expand (  outE('test_edge').in[ type = 7 ]  ) from test_query " 
 ```
-__*note:*__ `expand` overwrites other projections. 
+__*note:*__ `expand : true` (the default) overwrites other projections. 
 
 
 
