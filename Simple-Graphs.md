@@ -21,18 +21,16 @@ end
  start =  Base.create some_label: 'some_value'
  linear_elements start, 200   # for 200 list-elements
 ```
-
+### Get a Vector through Vertex#traverse
 Its elements (vertices) an be accessed through 
 ```
 vertex.traverse in_or_out, via: /pattern/, depth: some_value`, start_at: 1
-
-### Receive a List of Nodes
 
 > start.traverse :out, via: /con/ , depth: 100 
 ```
 returns a list with 100 connected vertices. The set can be narrowed by specifying a  start_vertex.
 
-Then the following query is fired:
+The following query is fired:
 ```ruby
 > select  from  ( traverse  outE('connects').in  from #{vertex}  while $depth <= #{depth}   ) 
 >	  where $depth >= #{start_at} 
