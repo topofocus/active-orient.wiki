@@ -13,9 +13,8 @@ The basic setup: A basic-node-class and an `ExtraNode` class. The connection is 
 `Vertex#assign` creates an Edge (via argument) and connects to the spcified vertex. It returns the
 vertex and thus supports chaining.
 ```ruby
-def linear_elements start, count  
- vertex = start
- (1..100).each{|n| vertex = vertex.assign(via: Connects, vertex: ExtraNode.create(note_count: n))}
+def linear_elements vertex, count 
+ (1..count).each{|n| vertex = vertex.assign(via: Connects, vertex: ExtraNode.create(note_count: n))}
 end
 
 # call with
