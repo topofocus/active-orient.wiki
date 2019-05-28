@@ -1,0 +1,30 @@
+(under Construction)
+
+### Creation
+``` ruby
+> the_record =  TestModel.create ll: { tus: 6, :tux: 9, zottel: 'rt'}
+> the_record.to_human
+  <TestModel: ll : {:tus=>6, :tux=>9, :zottel=>"rt"}>
+
+```
+
+### Assignment / Add
+```ruby
+> the_record.ll[:zt] = 7
+  INFO->update #25:0 set ll.zt = 7  return after @this
+  <TestModel: ll : {:tus=>6, :tux=>9, :zottel=>"rt", :zt=>7}> 
+```
+### Update
+``` ruby
+> the_record.ll[:zt] = 'uz'
+  INFO->update #25:0 set ll.zt = 'uz'  return after @this
+  <TestModel: ll : {:tus=>6, :tux=>9, :zottel=>"rt", :zt=>"uz"}>
+```
+
+### Remove / Delete
+``` ruby
+> the_record.ll.remove :zottel
+  INFO->update #25:0 remove ll.zottel   return after @this
+  <TestModel: ll : {:tus=>6, :tux=>9, :zt=>"uz"}>
+```
+
