@@ -13,6 +13,7 @@ Data Management
 * [Links and Link Lists](Links-and-Link-Lists)
 * [Relations](Relations)
 * [Bidirectional Connections](Bidirectional-Connections)
+* [Working with Hashes](Working-with-Hashes)
 
 Query the Database
 * [OrientQuery](OrientQuery)
