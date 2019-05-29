@@ -1,4 +1,15 @@
-(under Construction)
+Hashes are created schemaless just by assigning a Hash to a database-property.
+
+Alternatively they can be defined explicitly 
+```ruby
+
+> TestModel.create_property :ll, type: :set
+# or
+> TestModel.create_property :ll, type: :link_set,
+                             linked_class: Contracts
+```
+
+
 
 ### Creation
 ``` ruby
