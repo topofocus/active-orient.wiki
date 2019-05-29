@@ -2,9 +2,16 @@
 
 ### Creation
 ``` ruby
-> the_record =  TestModel.create ll: { tus: 6, :tux: 9, zottel: 'rt'}
+> the_record =  TestModel.create ll: { tus: 6, tux: 9, zottel: 'rt'}
 > the_record.to_human
   <TestModel: ll : {:tus=>6, :tux=>9, :zottel=>"rt"}>
+
+```
+
+### Access
+```ruby
+> the_record.ll[:tux]            # => 6
+> the_record.ll.slice /tu/       # => {:tus=>6, :tux=>9} 
 
 ```
 
