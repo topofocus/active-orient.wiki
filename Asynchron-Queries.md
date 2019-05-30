@@ -15,4 +15,4 @@ To speed things up, its possible to send concurrent queries to the database.
 ```
 Although the create-statements were created sequential, the database-operations are performed asynchron.
 
-The Log reveals that 99 connections to the database were established, thus it up to the database itself to arrange the sequence.
+The Log reveals that 99 connections to the database were established, thus it's up to the database itself to arrange the sequence.
