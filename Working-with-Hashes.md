@@ -20,7 +20,7 @@ Alternatively they can be defined explicitly
 
 ```
 
-### Access
+### Accessing
 ```ruby
 > the_record.ll[:tux]            # => 6
 > the_record.ll.slice /tu/       # => {:tus=>6, :tux=>9} 
