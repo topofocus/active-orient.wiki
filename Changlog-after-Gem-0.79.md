@@ -10,4 +10,4 @@
 * ActiveOrient::Model Objects respond to `to_human`, which is alias by `to_s`
 * Vertex.edges selects adjacent edges by /pattern/ or by EDGE_CLASS. If a pattern is used, inheritance is 
 respected. If a EDGE_CLASS is used, only edges of this particular class are selected. 
- 
+* Multiple connections supported
