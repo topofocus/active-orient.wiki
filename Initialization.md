@@ -81,11 +81,11 @@ end
 end  # class
 end  # module
 ```
-From the TimeGraph Gem.
+Another example, borrowed from the [TimeGraph Gem](https://github.com/topofocus/orientdb_time_graph)
 
-`Jahr`-Vertexes are connected to `Monat`-Vertexes through `MONTH_OF`-Edges. Anything is performed in the `TG`-namespace. To access the connected `Monat`-Vertex, the following helper was written. Its chainable.
+`Jahr`-Vertexes are connected to `Monat`-Vertices through `MONTH_OF`-Edges. Anything is performed in the `TG`-namespace. To access the connected `Monat`-Vertex, the following helper was written. Its chainable.
 ``` ruby
-( /model(tg/jahr.rb )
+( /model/tg/jahr.rb )
 class TG::Jahr 
   def der_monat m
     m >0 && m<13 ? out_tg_month_of[m].in : nil
