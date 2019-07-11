@@ -1,6 +1,6 @@
 Although OrientDB has a schema-less-mode, where any properties are dynamically assigned, indexes and relations are as important as in conventional RDBMS.
 
-**If Dates should be stored as dates, this has to be declared via `create_property`**
+**If Dates and Times should be stored natively, this has to be declared via `create_property`**
 Otherwise they are stored as string and have to be parsed later.
 
 
