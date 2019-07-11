@@ -1,5 +1,9 @@
 Although OrientDB has a schema-less-mode, where any properties are dynamically assigned, indexes and relations are as important as in conventional RDBMS.
 
+**If Dates should be stored as dates, this has to be declared via `create_property`**
+Otherwise they are stored as string and have to be parsed later.
+
+
 ActiveOrient offers a Ruby way to define most common Properties and Indexes
 
  ```ruby
