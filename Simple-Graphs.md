@@ -53,8 +53,8 @@ Anything can be tied together to a function »V.vector«.  Its assumed that each
 
 ```ruby
 `# simplified and specialized form of traverse
- # we follow the graph (Direction: out) 
- #    start = {Start_vertex of the linear graph
+ # 
+ # start = {a vertex} on the linear graph
  #   
  # Usage: 
  #   start.vector(10) 
