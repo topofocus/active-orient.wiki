@@ -47,7 +47,7 @@ The database offers some functions, which can applied to the resultset.
 > Base.query_dataset the_query
   => [75]
 ```
-### Utility Function »Vector«
+### Utility Method »Vector«
 
 Anything can be tied together to a function »V.vector«.  Its assumed that each vertex of the linear graph is connected to a [Time Graph](https://github.com/topofocus/orientdb_time_graph) (via `has_data`-edges) and the graph-elements are tied through `grid`-Edges. In addition, a method `datum` must be present, fetching the date from the time-graph.
 
