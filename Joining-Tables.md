@@ -1,9 +1,9 @@
 OrientDB represents relationships between database classes with LINKS instead of (RDMS) JOINs.
 For this reason, the classic JOIN syntax is not supported in SQL-Queries. OrientDB uses the "dot (.) notation" to navigate LINKS.
 
-This is supported by ActiveOrient in a very convient way.
+This is supported by ActiveOrient in a convenient way.
 
-Suppose, you want to store general Informations about a Company in a Class/Table called »the_base«. Then you want to keep records of available trading-instruments in a »asset« Class/Table, which should have children called »stock«, »optiton« or »bond«. Thus
+Suppose, you want to store general information about a Company in a Class/Table called »the_base«. Then you want to keep records of available trading-instruments in a »asset« Class/Table, which should have children called »stock«, »option« or »bond«. Thus
 ```ruby
 DB.create_vertex_class :the_base
 DB.create_vertex_class :asset
