@@ -9,7 +9,7 @@ Overview
 * [Properties & Indexes](Properties)
 
 Data Management
-* [Joining Tables, embedded List](Joining-Tables)
+* [Joining Tables, embedded Lists](Joining-Tables)
 * [Links and Link Lists](Links-and-Link-Lists)
 * [Relations](Relations)
 * [Bidirectional Connections](Bidirectional-Connections)
