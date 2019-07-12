@@ -8,7 +8,7 @@ Suppose, you want to store general information about a Company in a Class/Table 
 V.create_class :the_base, :asset
 Asset.create_class :stock, :option, :bond 
 ```
-The Asset-Class needs a property »base« which should carry an index. 
+The Asset-Class needs a property »base« which should carry an index. Its inherited to the child-classes. 
 ```ruby
 Asset.create:property :base, type: :link, index: :uniq
 ```
