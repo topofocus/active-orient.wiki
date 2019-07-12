@@ -39,7 +39,8 @@ They can be created schemaless
 V.create_class :industry, :property
 property_record=  Property.create  con_id: 12346, property: []
 industries =  ['Construction','HealthCare','Bevarage']
-industries.each{| industry | property_record.property <<  Industry.create( label: industry ) }
+property_record.property.append *industries.map{ |i| Industry.create( label: i ) }
+## append expects a comma separated list of items, thus the » * «
 
 Property.last
  => #<Property:0x00000001d1a938 @metadata={"type"=>"d", (...)},  
