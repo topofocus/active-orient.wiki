@@ -6,7 +6,7 @@ This is supported by ActiveOrient in a convenient way.
 Suppose, you want to store general information about a Company in a Class/Table called »the_base«. Then you want to keep records of available trading-instruments in a »asset« Class/Table, which should have children called »stock«, »option« or »bond«. Thus
 ```ruby
 V.create_class :the_base, :asset
-Asset.create_class( :stock, :option, :bond 
+Asset.create_class :stock, :option, :bond 
 ```
 The Asset-Class needs a property »base« which should carry an index. 
 ```ruby
