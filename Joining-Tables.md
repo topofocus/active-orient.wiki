@@ -12,7 +12,7 @@ The Asset-Class needs a property »base« which should carry an index. Its inher
 ```ruby
 Asset.create:property :base, type: :link, index: :uniq
 ```
-Both classes are initialized/assigned in a single statement
+Anything is initialized in a single statement
 ```ruby
 Stock.create symbol: 'AAPL', base: TheBase.upsert( where: {name: 'Apple'} )
 Bond.create maturity: Date.new(2025,5,31), cupon: 2.5 , base:  TheBase.upsert( where: {name: 'IBM'} )
