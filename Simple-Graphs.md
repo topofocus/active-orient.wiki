@@ -49,7 +49,10 @@ The database offers some functions, which can applied to the resultset.
 ```
 ### Utility Method »Vector«
 
-Anything can be tied together to a function »V.vector«.  Its assumed that each vertex of the linear graph is connected to a [Time Graph](https://github.com/topofocus/orientdb_time_graph) (via `has_data`-edges) and the graph-elements are tied through `grid`-Edges. In addition, a method `datum` must be present, fetching the date from the time-graph.
+Anything can be tied together to a function »V.vector«. 
+Beginning at a start-vertex, {length} nodes of the graph are traversed, the traversal stops if a condition is met {to_tg}. Any node from {start_at} to the specified or determined end is returned.
+
+It is assumed that each vertex of the linear graph is connected to a [Time Graph](https://github.com/topofocus/orientdb_time_graph) (via `has_data`-edges) and the graph-elements are tied through `grid`-Edges. In addition, a method `datum` must be present, fetching the date from the time-graph.
 
 ```ruby
 `# simplified and specialized form of traverse
