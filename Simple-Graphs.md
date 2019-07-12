@@ -47,3 +47,37 @@ The database offers some functions, which can applied to the resultset.
 > Base.query_dataset the_query
   => [75]
 ```
+### Utility Function »Vector«
+
+Anything can be tied together to a function »V.vector«.  Its assumed that each vertex of the linear graph is connected to a [Time Graph](https://github.com/topofocus/orientdb_time_graph) (via `has_data`-edges) and the graph-elements are tied through `grid`-Edges. In addition, a method `datum` must be present, fetching the date from the time-graph.
+
+```ruby
+`# simplified and specialized form of traverse
+ # we follow the graph (Direction: out) 
+ #    start = {Start_vertex of the linear graph
+ #   
+ # Usage: 
+ #   start.vector(10) 
+ #   
+ #   start.vector(10, to_tg: 2.week.since(start.datum))
+ #
+ #   start.vector(10, function: :median){ "mean" } 
+ # with 
+ #  function: one of 'eval, min, max, sum abs, decimal, avg, count,mode, median, percentil, varinance, stddev'
+ # and a block, specifying the  property to work with
+ #
+ def vector  length, where: nil, function: nil, to_tg: nil, start_at: 0
+   dir =  length <0 ? :in : :out ;
+   the_vector_query = traverse dir, via: /grid/, depth: length.abs, where: where, execute: false    
+   the_vector_query.while "inE('ml_has_data').out != #{to_tg.rrid}  " if to_tg.present?
+   t=  OrientSupport::OrientQuery.new from: the_vector_query, where: "$depth >= #{start_at}"	
+
+   if function.present? && block_given?
+	t.projection( "#{function}(#{yield})")
+	query( t ){ |result| result.to_a.flatten.last}.first
+   else
+	query( t )	
+   end
+end
+```
+This utility method can be placed in the `V`-model-file.
