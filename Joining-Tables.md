@@ -36,7 +36,7 @@ Formally, they are ordinary arrays.
 They can be created schemaless
 
 ```ruby
-DB.create_class :industry, :property
+V.create_class :industry, :property
 property_record=  Property.create  con_id: 12346, property: []
 industries =  ['Construction','HealthCare','Bevarage']
 industries.each{| industry | property_record.property <<  Industry.create( label: industry ) }
@@ -70,9 +70,9 @@ p.property.label
 ```
 
 The Elements of the Array can be treated like common ruby Arrays. Manipulations are
-performed in ruby-spac. Simply call
+performed in ruby-space. Simply call
 ```ruby
-p.update
+p.update; p.reload!
 ```
 to transfer the changes into the database. This approach can be extended to linked records as well
 
