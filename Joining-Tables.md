@@ -28,7 +28,7 @@ google_assets.name
 => ["GOOGLE INC-CL A", "GOOGLE INC-CL A"]
 ```
 
-## Playing with Arrays and Linkmaps
+## Arrays, embedded Lists and Linkmaps
 
 Linkmaps are the OrientDB equivalent to joined tables 
 Formally, they are ordinary arrays.
