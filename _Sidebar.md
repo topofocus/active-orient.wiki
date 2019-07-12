@@ -6,7 +6,7 @@ Overview
 * [Database Classes](Database-Classes)
 * [Namespace Support](Database-Classes#namespace-support)
 * [Class Hierarchy](Database-Classes#class-hierarchy)
-* [Properties & Indexes](Properties)
+* [Properties & Index](Properties)
 
 Data Management
 * [Joining Tables, embedded Lists](Joining-Tables)
