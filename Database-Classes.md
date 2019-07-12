@@ -193,14 +193,11 @@ end
 ## Preallocation and Cashing
 All database-classes are preallocated after connecting to the database. Thus you can use Model-Classes from the start.
 
-If the "rid" is known, any Object can be retrieved and correctly allocated by
+**If the "rid" is known, any Object can be retrieved and correctly allocated by  `rid.expand`**
 ```ruby
-  the_object =  V.get "xx:yy" # or "#xx:yy"
+  the_object =  "#xx:yy".expand
   --->  {ActiveOrient::Model} Object 
 ```
-The database-class  «V» is present in any case. Any model-class can be used, even the parent »ActiveOrient::Model«
-»get« queries the database and gets the current database-content.
-
 
 ## Class Hierarchy
 
