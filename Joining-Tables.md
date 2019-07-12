@@ -33,13 +33,13 @@ google_assets.name
 Linkmaps are the OrientDB equivalent to joined tables 
 Formally, they are ordinary arrays.
 
-They can be created schemaless
+They can be created schema-less.
 
 ```ruby
 V.create_class :industry, :property
 property_record=  Property.create  con_id: 12346, property: []
 industries =  ['Construction','HealthCare','Bevarage']
-property_record.property.append *industries.map{ |i| Industry.create( label: i ) }
+property_record.property.append *industries.map{ |i| Industry.new( label: i ) }
 ## append expects a comma separated list of items, thus the » * «
 
 Property.last
@@ -47,6 +47,8 @@ Property.last
     @attributes={"con_id"=>12346, "property"=>["#34:0", "#35:0", "#36:0"],
     "created_at"=>"2017-02-01T06:28:17.332 01:00", "updated_at"=>"2017-02-01T06:28:17.344 01:00"}> 
  ```
+**Note:** In schema-less mode, the elements of the joined table are first created as ordinary document, which is then linked to the property. 
+However, if the property `industries` is [predefined](../Properties) as `:list`, the records are stored as `embeddedlist`.
 
 Stored data in this array is accessible via
 
