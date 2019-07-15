@@ -23,7 +23,7 @@ Query the Database
 
 Public API
  * Database
- * [Model](Model-API)
+ * [Model CRUD](Model-API)
 
 Misc
 * [Experiments GratefulDeadConcerts](Experiments-with-the-GratefuldDeadConcterts-database)
