@@ -13,4 +13,4 @@ respected. If a EDGE_CLASS is used, only edges of this particular class are sele
 * Multiple connections supported
 * ORD.delete_class now correctly removes the database- and ruby-class
 * OrientQuery: Support for NULL values in queries: 
-`G.count( where: { abc: [nil]}); G.update( abc: nil , where: 'something > 0' )`
+`G.count( where: { abc: [nil]}); G.update( abc: nil , where: 'something > 0' )`  (Branch: Match)
