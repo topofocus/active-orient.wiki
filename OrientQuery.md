@@ -16,7 +16,11 @@ are represented through their `rrid`. Strings are correctly escaped.
 ```
 __*note:*__ We provide the ActiveOrient-Class to `from`. Its translated to the database_class.
 
-Translation is supported for Classes and Object-Instances. 
+__*NULL-Values*__ 
+
+NULL-Values are supported via `property: nil` (set a value) and `property: [nil]` (query NULL), further information: [Model-CRUD](wiki/Model-CRUD)
+
+__*Classes*__ and __*Object-Instances*__ can be used directy 
 ``` ruby
 > Q.new.from( TestQuery.first)
  => "select  from #33:0 "
