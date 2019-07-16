@@ -20,20 +20,16 @@ ActiveOrient offers a Ruby way to define most common Properties and Indexes
                               linked_class: Item
  M.create_property( :name ){ :unique }                # create an automatic index, too
 
- pp M.properties
- {:properties=>
-  [{"name"=>"symbol",    "type"=>"STRING",  ... }         
-   {"name"=>"con_id",    "type"=>"INTEGER", ... },
-   {"name"=>"name",      "type"=>"STRING",  ... },
-   {"name"=>"details",   "linkedClass"=>"Contracts",    "type"=>"LINK", ...},
-  ],
- :indexes=>[{"name"=>"M.name", "type"=>"UNIQUE", "fields"=>["name"]}]
- }
-
-```
+ M.print_properties
+  =>> Detected Properties for class m
+      m.symbol              -> STRING
+      m.con_id              -> INTEGER
+      m.name                -> STRING
+      m.details   -> LINK   -> contracts
+ ```
 
 #### Valid Property Types
->	:bool,         :double,       :datetime,     :float,        :decimal,      
+>	:bool,         :double,       :datetime = :date,     :float,        :decimal,      
 
 >	:embedded_list = :list,      :embedded_map = :map,        :embedded_set = :set,          
 
