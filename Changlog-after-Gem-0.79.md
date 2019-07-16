@@ -12,7 +12,7 @@
 respected. If a EDGE_CLASS is used, only edges of this particular class are selected. 
 * Multiple connections supported
 * ORD.delete_class now correctly removes the database- and ruby-class
-* OrientQuery: Support for NULL values in queries:    (Branch: Match)
+* OrientQuery: Support for NULL values in queries: 
 ```ruby
   G.count( where:  abc: [nil]    # Array with nil element is translated into 'is NULL'
   G.update( set: {abc: nil} , where: 'something > 0' )  # Hash with nil-value translates to '= NULL'
