@@ -54,11 +54,17 @@ __*note:*__ The `projection` is printed between `select` and `from`
 Further sub-queries can be introduced as  »let-block«.
 
 ```ruby
-  q = Q.new .from( 'ModelQuery')
+  q = Q.new .from( 'model_query')
       .let(  "$city = adress.city" )
       .where(  "$city.country.name = 'Italy' OR $city.country.name = 'France'" )
       .to_s
-  # => select from ModelQuery let $city = adress.city where $city.country.name = 'Italy' OR $city.country.name = 'France'
+  # => select from model_query let $city = adress.city where $city.country.name = 'Italy' OR $city.country.name = 'France'
+ # or
+  q =  Q.new{ 'or' } .from( ModelQuery )
+                     .let( city: 'address.city')  # or: "$city" => 'address.city
+                     .where( '$city.country.name' => 'Italy' )
+                     .where( '$city.country.name => 'France' )
+
 ```
 
 or
