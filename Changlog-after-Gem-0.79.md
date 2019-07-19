@@ -19,3 +19,5 @@ respected. If a EDGE_CLASS is used, only edges of this particular class are sele
 ```
 * Class.update: When updating multiple documents, the count of affected records is returned.  
   Document.update: The updated record is returned (unchanged)
+* Monkey-Patching: Added »to_or« to any Object. 
+  The method aims the low level representation of the objects to the database. Its purpose: include any ruby-Object in a raw database query.
