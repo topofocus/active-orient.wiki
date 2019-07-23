@@ -4,7 +4,7 @@ custom queries and delegate the representation to `OrientQuery`.
 In particular, `Model Classes` are converted to `database-classnames`. `ActiveOrient::Model-Objects`
 are represented through their `rrid`. Strings are correctly escaped.
 
-#### The standard case: provide query items as arguments and compile using `to_s`
+#### The standard case: provide query items as arguments and compile using 'to_s' and send to the database via `execute`
 ```ruby
 >  Q= OrientSupport::OrientQuery
 >  Q.new( from: TestQuery, where:{ a: 2 , c: 'ufz' }).to_s
@@ -26,11 +26,11 @@ __*Classes*__ and __*Object-Instances*__ can be used directy
  => "select  from #33:0 "
 ```
 #### Update
-There is a basic support for updates, if provided with `kind: 'update'` 
+If `kind: 'update'` is specified, an `update statement` is produced
 ```ruby
 > q =  Q.new( from: TheList, where: {name: 'Maria Hellweg' } ) 
    => "select from the_list where name = 'Maria Hellweg' "
-> q.kind('update').set( user_id: 345) 
+> q.kind(:update).set( user_id: 345) 
  => "update the_list set user_id = 345 where name = 'Maria Hellweg'
 ```
 
