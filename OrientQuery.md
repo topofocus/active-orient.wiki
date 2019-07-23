@@ -25,6 +25,14 @@ __*Classes*__ and __*Object-Instances*__ can be used directy
 > Q.new.from( TestQuery.first)
  => "select  from #33:0 "
 ```
+#### Update
+There is a basic support for updates, if provided with `kind: 'update'` 
+```ruby
+> q =  Q.new( from: TheList, where: {name: 'Maria Hellweg' } ) 
+   => "select from the_list where name = 'Maria Hellweg' "
+> q.kind('update').set( user_id: 345) 
+ => "update the_list set user_id = 345 where name = 'Maria Hellweg'
+```
 
 #### Interactive mode: Start with a minimum and develop on the fly
 ```ruby
