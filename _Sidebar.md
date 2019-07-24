@@ -16,7 +16,7 @@ Data Management
 * [Working with Hashes](Working-with-Hashes)
 
 Query the Database
-* [Asynchron Queries](Asynchron-Queries)
+* [Asynchronous Queries](Asynchronous-Queries)
 * [OrientQuery](OrientQuery)
 * [Simple Graphs](Simple-Graphs)
 * [Match](Match)
