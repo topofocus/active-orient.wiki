@@ -24,7 +24,7 @@ The query is compiled via `compose` or `to_s` and transmitted by  `execute`
 ```
 The result of a database-query is always an array. If only one record is expected as answer, `execute` can be called with the parameter `reduce: true`
 ```ruby
- > TestModell.query.order("@rid").limit( 1 ).execute(reduce: true).to_human
+ > TestModel.query.order("@rid").limit( 1 ).execute(reduce: true).to_human
  => "<TestModel[26:0]: a: 7, b: 8, test: 8>" 
 ```
 `execute`exposes any raw-result-element to an optional block and returns the collected modifications.
