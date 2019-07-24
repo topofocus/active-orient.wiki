@@ -22,7 +22,18 @@ respected. If a EDGE_CLASS is used, only edges of this particular class are sele
 * Monkey-Patching: Added »to_or« to any Object. 
   The method aims the low level representation of the objects to the database. Its purpose: include any ruby-Object in a raw database query.
 ```ruby
-   "#56:0".expand.update{ "karo = #{ass.to_or} " }
+   "#56:0".expand.update{ "set karo = #{ass.to_or} " }
    # fires » update #56:0 set karo =  [ 3,4,5 ] return after $this «    
 ```
+* Unified initialization of queries through Model.query and Record.query. The queries are prebuild and then transmitted via `.execute`. 
+  **notice**  This breaks the previous coding of `Record.query( some query-code)`. It has to be changed 
+```ruby
+  #old
+  some_record.query( OrientSupport::OrientQuery.new( where:{ a:56 }) )
+  #  to
+  some_record.query( where: { a:56 } ).execute
+  #  or
+  some_record.query.where( a:56 ).execute
+```
+
   
