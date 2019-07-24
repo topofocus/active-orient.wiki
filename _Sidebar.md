@@ -15,7 +15,7 @@ Data Management
 * [Bidirectional Connections](Bidirectional-Connections)
 * [Working with Hashes](Working-with-Hashes)
 
-Query the Database
+[Query the Database](Query-the-Database]
 * [Asynchronous Queries](Asynchronous-Queries)
 * [OrientQuery](OrientQuery)
 * [Simple Graphs](Simple-Graphs)
