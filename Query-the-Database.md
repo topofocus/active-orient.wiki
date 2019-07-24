@@ -30,7 +30,7 @@ The result of a database-query is always an array. If only one record is expecte
 `execute`exposes any raw-result-element to an optional block and returns the collected modifications.
 
 ```ruby
- > TestModell.query.projection( 'b*a' => 'g').execute
+ > TestModel.query.projection( 'b*a' => 'g').execute
  # INFO->select b*a as g from testModel 
  => ["{ g: 56 }", "{ g: 66 }", "{ g: 55 }", "{ g: 46 }"] 
  > TestModel.query.projection( 'b*a as g').execute{|n| n[:g]}
