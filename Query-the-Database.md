@@ -35,7 +35,9 @@ The result of a database-query is always an array. If only one record is expecte
  => ["{ g: 56 }", "{ g: 66 }", "{ g: 55 }", "{ g: 46 }"] 
  > TestModel.query.projection( 'b*a as g').execute{|n| n[:g]}
  => [56, 64, 72, 80]
- > TestModel.query.projection( 'b*a' =>'g').projection( 'a' => :id ).execute{|n| {n[:id] => n[:g]}} 
+ > TestModel.query.projection( 'b*a' =>'g')
+                  .projection( 'a' => :id )
+                  .execute{|n| {n[:id] => n[:g]}} 
  => [{7=>56}, {8=>64}, {9=>72}, {10=>80}] 
 ```
 
