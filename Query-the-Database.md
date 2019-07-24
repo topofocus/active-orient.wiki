@@ -20,12 +20,12 @@ The query is compiled via `compose` or `to_s` and transmitted by  `execute`
  => "select from testModel order by @rid limit  1" 
  > TestModel.query.order("@rid").limit( 1 ).execute.to_human  
   # INFO->select from testModell order by @rid limit  1
- => ["<TestModell[26:0]: a: 7, b: 8, test: 8>"] 
+ => ["<TestModel[26:0]: a: 7, b: 8, test: 8>"] 
 ```
 The result of a database-query is always an array. If only one record is expected as answer, `execute` can be called with the parameter `reduce: true`
 ```ruby
  > TestModell.query.order("@rid").limit( 1 ).execute(reduce: true).to_human
- => "<TestModell[26:0]: a: 7, b: 8, test: 8>" 
+ => "<TestModel[26:0]: a: 7, b: 8, test: 8>" 
 ```
 `execute`exposes any raw-result-element to an optional block and returns the collected modifications.
 
