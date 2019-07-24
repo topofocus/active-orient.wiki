@@ -17,8 +17,9 @@ respected. If a EDGE_CLASS is used, only edges of this particular class are sele
   G.count( where: { abc: [nil] } )   # Array with nil element is translated into 'is NULL'
   G.update( set: {abc: nil} , where: 'something > 0' )  # Hash with nil-value translates to '= NULL'
 ```
-* Class.update: When updating multiple documents, the count of affected records is returned.  
+* Model.update!: the count of affected records is returned.  (Where statement is not required)
   Document.update: The updated record is returned (unchanged)
+  Model.update: A list of updated records is returned. (Where statement is required)
 * Monkey-Patching: Added »to_or« to any Object. 
   The method aims the low level representation of the objects to the database. Its purpose: include any ruby-Object in a raw database query.
 ```ruby
