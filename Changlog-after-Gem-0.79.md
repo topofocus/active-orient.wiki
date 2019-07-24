@@ -1,6 +1,6 @@
 * OrientQuery:  Arguments can be chained 
 * OrientQuery:  (Match-Syntax) methods connect and statement return an OrientQuery-Object instead of a Matchstatement.  
-* Delete:  Class#delete, Vertex#delete removed any record when called without a condition. Now: `all: true` is required
+* Delete:  Model#delete, Vertex#delete  `all: true` is required to delete any record (without where cause)
 ``` ruby
   SomeClass.delete all: true   # leads to an empty class
 ```
@@ -27,7 +27,7 @@ respected. If a EDGE_CLASS is used, only edges of this particular class are sele
    # fires » update #56:0 set karo =  [ 3,4,5 ] return after $this «    
 ```
 * Unified initialization of queries through Model.query and Record.query. The queries are prebuild and then transmitted via `.execute`. 
-  **notice**  This breaks the previous coding of `Record.query( some query-code)`. It has to be changed 
+  **This breaks the previous coding** of `Record.query( some query-code)`. It has to be changed as follows
 ```ruby
   #old
   some_record.query( OrientSupport::OrientQuery.new( where:{ a:56 }) )
