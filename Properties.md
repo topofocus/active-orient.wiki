@@ -16,7 +16,7 @@ ActiveOrient offers a Ruby way to define most common Properties and Indexes
  M.create_property :con_id,   type: :integer
  M.create_property :details,  type: :link,
                               linked_class: Contracts  # notice the Class-name here 
- M.create_property :items,    type: :linklist, 
+ M.create_property :items,    type: :link_list, 
                               linked_class: Item
  M.create_property( :name ){ :unique }                # create an automatic index, too
 
