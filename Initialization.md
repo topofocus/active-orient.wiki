@@ -64,18 +64,18 @@ Each `ActiveOrient::Model` contains a reference to the `ActiveOrient::OrientDB`-
 Due to limitations of the REST-protocoll, a query `select from hc_basiswert where name like 'A%' ` is not transmitted properly. 
 Instead, the function `left` has to be used. The following code enables the call of `HC::Basiswert.like {some string}` 
 ``` ruby
-(/model/hc/basiswert.rb)
+(/model/v.rb)
 
-module HC
-class Basiswert
+
+class V
 
 class << self    #  class methods
   def like  p, order: 'asc'
     p.chop! if ["%","*"].include?(p[-1])
     p[0] = p[0].upcase
-    q =  OrientSupport::OrientQuery.new where: { "name.left(#{p.length})" => p } ,
-					order: { :name => order }
-    query_database q
+    query.where( "name.left(#{p.length})" => p )
+ 	 .order: { :name => order }
+         .execute
   end
 end
 end  # class
