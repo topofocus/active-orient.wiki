@@ -79,7 +79,6 @@ class << self    #  class methods
   end
 end
 end  # class
-end  # module
 ```
 Another example, borrowed from the [TimeGraph Gem](https://github.com/topofocus/orientdb_time_graph)
 
