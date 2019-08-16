@@ -36,5 +36,8 @@ respected. If a EDGE_CLASS is used, only edges of this particular class are sele
   #  or
   some_record.query.where( a:56 ).execute
 ```
-
+* Vertex.modes supports :in, :out, and :both -edges  and fires  
+  
+  select outE().in, select inE().out, select both() 
+  queries 
   
