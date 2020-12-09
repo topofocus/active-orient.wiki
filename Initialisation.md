@@ -1,14 +1,14 @@
 ActivdeOrient requires a running OrientDB-Server-instance
 
 ```ruby
-ORD = ActiveOrient::Init.connect database: <temp>,
+ActiveOrient::Init.connect database: <temp>,
 				user: <root>,
 				password: <root>,
 				server: <localhost>,
 				port: <2480>,
 				logger: <nil>
 ```
-connects to the server, opens the database and gathers informations about server and database.
+connects to the server, opens the database and gathers information about server and database.
 
 Base-Classes for Edges and Vertexes, `E` and `V`, are allocated.
 
@@ -43,7 +43,7 @@ ActiveOrient::OrientDB.new  preallocate: true
 #### Namespacing
 
 ```ruby
-ORD = ActiveOrient::Init.connect 
+ActiveOrient::Init.connect 
 
 project_root = File.expand_path('../..', __FILE__)
 ActiveOrient::Model.model_dir =  project_root + '/model'
@@ -58,16 +58,15 @@ ActiveOrient::Init.define_namespace { HC }
 # allocate classes from /model/hc directory
 ActiveOrient::OrientDB.new  preallocate: true  
 
-# allocate any other classes and use methods defined in /model/tg 
+# allocate any other classes and use methods defined in /model/tg and /lib/tangerine/tg
 module TG; end
 ActiveOrient::Init.define_namespace { TG } 
 ActiveOrient::Model.keep_models_without_file = true
-ActiveOrient::OrientDB.new  preallocate: true  
+ActiveOrient::OrientDB.new  preallocate: true  model_file: project_root +'/lib/tangerine'
 
 ```
 
-Each `ActiveOrient::Model` contains a reference to the `ActiveOrient::OrientDB`-Instance. Further references are not required. Thus `V.orientdb` could substitute the assignment of `ORD`.
-
+Each `ActiveOrient::Model` contains a reference to the `ActiveOrient::OrientDB`-Instance. Further references are not required. Thus **`V.db` references the database instance**.
 ### Example Model Files
 Due to limitations of the REST-protocoll, a query `select from hc_basiswert where name like 'A%' ` is not transmitted properly. 
 Instead, the function `left` has to be used. The following code enables the call of `HC::Basiswert.like {some string}` 
