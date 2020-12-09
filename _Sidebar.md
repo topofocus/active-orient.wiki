@@ -2,7 +2,7 @@
 [Changelog](Changlog-after-Gem-0.79)
 
 Overview
-* [Setup & Initialization](Initialization)
+* [Setup & Initialisation](Initialisation)
 * [Database Classes](Database-Classes)
 * [Namespace Support](Database-Classes#namespace-support)
 * [Class Hierarchy](Database-Classes#class-hierarchy)
