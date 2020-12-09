@@ -19,10 +19,17 @@ The directive `ActiveOrient::Model.keep_models_without_file` controls the preall
 ### Model-Dir
 `ActiveOrient::Model`-Methods are stored in `(root)/lib/model`by default. 
 
-The location is overwritten by
 
-`ActiveOrient::Model.model_dir =  project_root + '/model'`
+The location is set by
 
+`ActiveOrient::Model.model_dir =  project_root + '/model'
+
+ Multiple resources may me specified, ie. 
+
+ ActiveOrient::Model.model_dir = [ project_root  + "lib/model", /some/other/location/ ]`
+
+**note:** The directories specified in `ActiveOrient::Model.model_dir` are searched by
+any gem or plugin and specifying a new namespace. Additional search directories can be specified occasionally in `ActiveOrient::OrientDB.new`
 A typical setup using the ActiveOrient Gem:
 ```ruby
 #(after ActiveOrient::Init.connect)
@@ -30,7 +37,7 @@ project_root = File.expand_path('../..', __FILE__)
 ActiveOrient::Model.model_dir =  project_root + '/model'
 ActiveOrient::OrientDB.new  preallocate: true 
 ```
-Any new instance of `ActiveOrient::OrientDB` (the REST-Client) initiates a fresh preallocation process. By explicitly setting `ActiveOrient::Model.model_dir`,  model files are required from the `model`-directory of the application rather then the gem-root-dir.
+
 
 #### Namespacing
 
