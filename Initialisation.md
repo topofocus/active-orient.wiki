@@ -29,7 +29,8 @@ The location is set by
  ActiveOrient::Model.model_dir = [ project_root  + "lib/model", /some/other/location/ ]`
 
 **note:** The directories specified in `ActiveOrient::Model.model_dir` are searched by
-any gem or plugin and specifying a new namespace. Additional search directories can be specified occasionally in `ActiveOrient::OrientDB.new`
+any gem or plugin and specifying a new namespace. 
+
 A typical setup using the ActiveOrient Gem:
 ```ruby
 #(after ActiveOrient::Init.connect)
