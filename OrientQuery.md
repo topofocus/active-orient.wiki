@@ -26,7 +26,7 @@ __*Classes*__ and __*Object-Instances*__ can be used directy
  => "select  from #33:0 "
 ```
 #### Update
-If `kind: 'update'` is specified, an `update statement` is produced
+If `kind(:update)` is specified, an `update statement` is produced
 ```ruby
 > q =  Q.new( from: TheList, where: {name: 'Maria Hellweg' } ) 
    => "select from the_list where name = 'Maria Hellweg' "
