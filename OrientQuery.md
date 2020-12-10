@@ -107,7 +107,7 @@ or
 #### Nodes
 
 Vertices are connected through Edges. We call such connected Vertices »Nodes«. `OrientQuery` supports
-queries following Edges. In terms of the query a Node can be addressed with an `inE(_edge_class_}.out`
+queries following Edges. In terms of the query, a Node can be addressed with an `inE(_edge_class_}.out`
 or an `outE({edge_class}.in` expression in the `projection`part of the query.
 
 This is exactly what `OrientQuery.nodes` supports.
