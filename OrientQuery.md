@@ -143,6 +143,6 @@ __*note:*__ `expand : true` (the default) overwrites other projections.
 * `projection, from, let, where, order, group_by, unwind, skip`   are primary query elements
 * `distinct, expand and nodes` are included in `projection'
 * any other parameter is added to `misc`
-* `target`is an alias to from and used by `update`
+* `target`is an alias to `from` and used by `update`
 * `update` accepts `set`and `remove`
 
