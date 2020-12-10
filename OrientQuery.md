@@ -44,7 +44,7 @@ If `kind: 'update'` is specified, an `update statement` is produced
 > q.to_s    
   => "select eval( 'amount * 120 / 100 - discount' ) as finalPrice from test_query where a = 2 order by name asc"
 ```
-__*note:*__ The `projection` is printed between `select` and `from` 
+__*note:*__ The `projection` is placed between `select` and `from` 
 
 #### Incremental Development of Subqueries
   Subqueries are a powerful but sometimes confusing matter.
