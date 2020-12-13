@@ -138,21 +138,21 @@ Database Class  ->  ActiveOrient ClassName
 
 ### Prefixed Classnames to Avoid Ambiguous Identifiers
 
-OrientDB-Classnames follow a class-hierarchy but namespacing is not implemented. Thus we are mocking a 
-rudimentary Namespace-Support through prefixing.
+OrientDB-Classnames follow a class-hierarchy but namespacing is not implemented. We are mocking
+Namespace-Support through prefixing.
 
 ActiveOrient::Model.namespace_prefix translates a single namespace into a database-prefix:
 
 ```ruby
 ActiveOrient::Init.define_namespace namespace: :object
-ORD = ActiveOrient::OrientDB.new  preallocate: true
+ActiveOrient::OrientDB.new  preallocate: true
 ActiveOrient::Init.define_namespace { HH  }
 ActiveOrient::OrientDB.new  preallocate: true
 ActiveOrient::Init.define_namespace { HY }
 ActiveOrient::OrientDB.new  preallocate: true
 ```
 **note** The preallocation-algorithm tries to load any class.  If the classes "tg_hui, ib_hui, hui" are
-present, "TgHui,IbHui,Hui" are created during the basic initialization of ActiveOrientDB (Namespace: Object). 
+present, "TgHui,IbHui,Hui" are created during the basic initialization of ActiveOrient (Namespace: Object). 
 If `ActiveOrient::Model.keep_models_without_file` is set to false, classes are allocated only, if a model-file is present. 
 
 
