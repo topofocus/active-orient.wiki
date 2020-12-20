@@ -1,6 +1,20 @@
+The [Match-Statement](https://orientdb.org/docs/3.0.x/sql/SQL-Match.html) is supported by establishing 
+a simple stack. Any vertex is able to initiate the `match`-stack. 
+> Vertex.match where: where-statement, as: return-value   
+>           => returns a OrientSupport::MatchStatement Object
+
+`MatchStatement` Objects can connect edges ( via `<<`), are able to `compile` the stack and to `execute` the query.
+
+Edges are bind to the stack via `<< Edge.connect
+
+> Edge.connect where: , while:, max_depth:, as:  
+
+Subsequent `Vertex.match`-statements can be assigned via `<<`, too.
+
+---
 Lets start with a simple graph: 
 
-10 `V2`-vertices, with an attritute node: 1 .. 10 connected via `E2`-Edges to a `V1`-Vertex with an attribute  item: 1
+10 `V2`-vertices, with an attribute node: 1 .. 10 connected via `E2`-Edges to a `V1`-Vertex with an attribute  item: 1
 
 ```ruby
   V.create_class  :v1 
