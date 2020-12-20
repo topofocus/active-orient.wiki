@@ -41,3 +41,5 @@ respected. If a EDGE_CLASS is used, only edges of this particular class are sele
   select outE().in, select inE().out, select both() 
   queries 
 * Multiple model-directories can be specified in `ActiveOrient::Model.model_file` and  'Model#preallocate'  (see require_model_file in /model/the_class.rb)
+
+* The processing of Match-queries is separated from OrientQuery. Brief documentation in the wiki, Test-files included
