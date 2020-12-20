@@ -5,7 +5,7 @@ a simple stack. Any vertex is able to initiate the `match`-stack.
 
 `MatchStatement` Objects can connect edges ( via `<<`), are able to `compile` the stack and to `execute` the query.
 
-Edges are bind to the stack via `<< Edge.connect
+Edges are bind to the stack via 
 
 > Edge.connect where: , while:, max_depth:, as:  
 
