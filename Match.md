@@ -44,7 +44,7 @@ To inspect the next layer, we have to follow the `:out`-path. This is released b
 > v= V2.match( where:{ node: 8}, as: nil) <<
      E2.connect(:in, as: :b)             <<
      E2.connect(:out, as: :c)
-> v.compile.to_human
+> v.compile(as: :array).to_human
   INFO->match {class: v2, where: ( node = 8)}.in(e2){as: b}.out(e2){as: c} return  b,  c
 => [["<V1[74:0]: out: {E2=>10}, item : 1>", "<V2[82:0]: in: {E2=>1}, node : 1>"],
     ["<V1[74:0]: out: {E2=>10}, item : 1>", "<V2[83:0]: in: {E2=>1}, node : 2>"],
