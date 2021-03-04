@@ -23,7 +23,7 @@ Data Management
 
 Public API
  * Database
- * [Model CRUD](Model-API)
+ * [Model CRUD](Model-CRUD)
 
 Misc
 * [Experiments GratefulDeadConcerts](Experiments-with-the-GratefuldDeadConcterts-database)
