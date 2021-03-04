@@ -49,5 +49,5 @@ In ruby, a variable is reset by assignment with `nil`. If some database property
  > T.where some_property: [nil]
  > T.count where: { some_property: [nil] }
 ```
-If a query is fired, the database is asked whether a property `is NULL`. This has to be coded via an Arry containing `nil`.
+If a query is fired, the database is asked whether a property `is NULL`. This has to be coded via an Array containing `nil`.
 
