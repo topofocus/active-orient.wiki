@@ -22,7 +22,7 @@ The directive `ActiveOrient::Model.keep_models_without_file` controls the preall
 
 The location is set by
 
-`ActiveOrient::Model.model_dir =  project_root + '/model'
+`ActiveOrient::Model.model_dir =  project_root + '/model'`
 
  Multiple resources may me specified, ie. 
 
